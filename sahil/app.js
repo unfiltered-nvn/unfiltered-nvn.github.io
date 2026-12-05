@@ -60,8 +60,8 @@ window.act=function(name,ev){
     if(!c){c={id:'c'+Date.now(),name:nm,phone:ph,note:'',entries:{}};customers.push(c)}
     const e=Object.assign(blank(),c.entries[gn]||{});
     (p[4]||'').split(';').forEach(pair=>{const i=pair.indexOf('=');if(i>0){const f=pair.slice(0,i).trim(),v=pair.slice(i+1).trim();if(GARMENTS[gn].includes(f))e.naap[f]=v}});
-    if(p[5]&&/^\d{4}-\d{2}-\d{2}$/.test(p[5].trim()))e.delivery=p[5].trim();
-    if(p[6])e.note=p[6].trim().slice(0,60);
+    if(p[5]&&p[5].trim()){const d5=p[5].trim();if(/^\d{4}-\d{2}-\d{2}$/.test(d5))e.delivery=d5;else e.note=('Delivery: '+d5+(p[6]?' | ':'')).slice(0,60)}
+    if(p[6]&&p[6].trim())e.note=(e.note?e.note:'')+p[6].trim().slice(0,60);
     if(!e.date)e.date=today;
     c.entries[gn]=e;save();selId=c.id;g=gn;msg='Naap save ho gaya: '+nm+' ka '+gn+'.';render();return}
   if(name==='pin'){const v=$('#npin').value.trim();if(v.length>=4){ownerPin=v;store.set('ownerpin.v1',v);msg='PIN badal gaya.'}else msg='PIN kam se kam 4 number ka ho.'}
