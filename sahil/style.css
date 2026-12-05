@@ -27,3 +27,4 @@ label{font-size:13px;color:#7a5a44}
 .grid span{position:absolute;top:4px;left:4px;background:#8e2a4a;color:#fff;font-size:12px;border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center}
 .mimg{max-width:100%;border:1px solid #eadfc8;border-radius:8px;display:block;margin:8px auto}
 .big{font-size:20px;font-weight:bold;color:#8e2a4a}
+.card>b{display:block;margin-bottom:6px}
