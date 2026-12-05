@@ -52,6 +52,18 @@ window.act=function(name,ev){
   if(name==='dlBackup'){const t=JSON.stringify({v:1,customers,ledger,daily});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download='sahil-tailor-backup-'+today+'.json';a.click()}
   if(name==='restore'){if(confirm!=='rs'){if($('#bk-paste').value.trim())confirm='rs';else msg='Pehle backup paste kijiye ya file chuniye.'}else{try{const o=JSON.parse($('#bk-paste').value.trim());if(!Array.isArray(o.customers)||!Array.isArray(o.ledger)||!Array.isArray(o.daily))throw 0;customers=o.customers;ledger=o.ledger;daily=o.daily;save();selId='';msg='Restore ho gaya: '+customers.length+' customer.'}catch(e){msg='Yeh sahi backup nahi hai. Poora text copy karke paste kijiye.'}confirm=''}}
   if(name==='restoreFile'){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#bk-paste').value=r.result;confirm='rs';render()};r.readAsText(f);return}
+  if(name==='import'){const t=$('#imp-text').value;const line=t.split(/\r?\n/).find(l=>l.startsWith('NAAP|'));
+    if(!line){msg='Poora WhatsApp message paste kijiye (NAAP| wali line chahiye).';render();return}
+    const p=line.split('|');const nm=(p[1]||'').trim(),ph=(p[2]||'').trim(),gn=(p[3]||'').trim();
+    if(!nm||!GNAMES.includes(gn)){msg='Message samajh nahi aaya. Poora message paste kijiye.';render();return}
+    let c=customers.find(x=>x.name.toLowerCase()===nm.toLowerCase()&&(ph===''||x.phone===ph));
+    if(!c){c={id:'c'+Date.now(),name:nm,phone:ph,note:'',entries:{}};customers.push(c)}
+    const e=Object.assign(blank(),c.entries[gn]||{});
+    (p[4]||'').split(';').forEach(pair=>{const i=pair.indexOf('=');if(i>0){const f=pair.slice(0,i).trim(),v=pair.slice(i+1).trim();if(GARMENTS[gn].includes(f))e.naap[f]=v}});
+    if(p[5]&&/^\d{4}-\d{2}-\d{2}$/.test(p[5].trim()))e.delivery=p[5].trim();
+    if(p[6])e.note=p[6].trim().slice(0,60);
+    if(!e.date)e.date=today;
+    c.entries[gn]=e;save();selId=c.id;g=gn;msg='Naap save ho gaya: '+nm+' ka '+gn+'.';render();return}
   if(name==='pin'){const v=$('#npin').value.trim();if(v.length>=4){ownerPin=v;store.set('ownerpin.v1',v);msg='PIN badal gaya.'}else msg='PIN kam se kam 4 number ka ho.'}
   render();
 };
@@ -76,7 +88,7 @@ function vHead(){
 function vCustomer(){
   const ql=q.toLowerCase();
   const shown=customers.filter(c=>!q||c.name.toLowerCase().includes(ql)||c.phone.includes(q));
-  let h='<div class="lbl">Customers</div><h2>Saare customer ('+customers.length+')</h2>'+
+  let h='<div class="lbl">Customers</div><h2>Saare customer ('+customers.length+')</h2>'+(msg?'<div class="warn">'+esc(msg)+'</div>':'')+
   '<input placeholder="Naam ya number se dhundhiye" value="'+esc(q)+'" oninput="q=this.value;renderList()"><span id="cust-list">'+
   (customers.length===0?'<p class="note">Abhi koi customer nahi hai. Neeche se naya customer jodiye.</p>':
    shown.map(custRow).join(''))+'</span>';
@@ -103,7 +115,11 @@ function vCustomer(){
     (cardUrl?'<img class="mimg" src="'+cardUrl+'" alt="Naap card"><div class="btnrow"><a class="btn pri" href="'+cardUrl+'" download="naap-card-'+esc(c.name)+'.png">Card download kijiye</a><button onclick="shareCard()">Phone se share kijiye</button></div><p class="note">'+esc(shareMsg||'Card ko dabake rakh ke save ya share bhi kar sakte hain.')+'</p>':'')+
     '<div class="btnrow">'+(confirm!=='del'?'<button class="ghost" onclick="act(\'delCust\',event)">Customer hataiye</button>':'<button class="pri" onclick="act(\'delCust\',event)">Pakka hataiye? Dobara dabaiye</button>')+'</div>';
   }
-  h+='<div class="lbl">Naya customer</div><h2>Customer jodiye</h2>'+
+  h+='<div class="lbl">WhatsApp se aaya naap</div><h2>Naap import kijiye</h2>'+
+  '<p class="note">Customer ne site se jo naap message bheja hai, woh poora WhatsApp message yahan paste kijiye. Naam aur naap apne aap save ho jayega.</p>'+
+  '<textarea id="imp-text" rows="4" placeholder="WhatsApp message yahan paste kijiye"></textarea>'+
+  '<div class="btnrow"><button class="pri" onclick="act(\'import\',event)">Naap save kijiye</button></div>'+
+  '<div class="lbl">Naya customer</div><h2>Customer jodiye</h2>'+
   '<label>Naam</label><input id="nn-name"><label>Mobile number</label><input id="nn-phone" inputmode="numeric">'+
   '<div class="btnrow"><button class="pri" onclick="act(\'addCust\',event)">Customer jodiye</button></div>'+
   '<div class="lbl">WhatsApp</div><h2>Customer ko message bhejiye</h2>'+
