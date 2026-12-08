@@ -47,5 +47,23 @@ section{padding:90px 0 40px}
 .cta .btn.p{background:var(--bg);color:var(--cream);font-size:17px;padding:20px 36px}.cta .btn.p:hover{background:var(--o);color:var(--bg);box-shadow:6px 6px 0 var(--bg)}
 footer{padding:30px 5vw 40px;color:#7d6e5e;font-size:14px;display:flex;justify-content:space-between}
 .rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+/* --- animation pass: typing, stagger, extra hovers, keyframes --- */
+.typer{font-size:clamp(20px,3vw,30px);letter-spacing:.06em;color:var(--o2);margin:0 0 26px;min-height:1.2em}
+.caret{display:inline-block;width:.14em;height:1em;background:var(--o);margin-left:5px;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.photo img{animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{50%{translate:0 -9px}}
+.band:hover .t{animation-play-state:paused}
+.nav a{position:relative;transition:.25s}
+.nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--o);transition:width .3s}
+.nav a:hover::after{width:100%}
+.rc,.guide{transition:transform .35s,border-color .35s,background .35s}
+.rc:hover{transform:translateY(-6px);border-color:var(--o);background:rgba(255,122,26,.12)}
+.rc.hot:hover{background:rgba(255,122,26,.22)}
+.guide:hover{border-color:var(--o)}
+.pills span{transition:.25s}
+.pills span:hover{background:var(--o);color:var(--bg);transform:translateY(-3px)}
+.form input,.form select,.form textarea{transition:border-color .25s,box-shadow .25s}
+.form input:focus,.form select:focus,.form textarea:focus{box-shadow:0 0 0 3px rgba(255,122,26,.25)}
 @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:10px}.photo{width:70%;order:-1;margin:10px auto 20px}.about{grid-template-columns:1fr;gap:20px}h1 .ol{-webkit-text-stroke:1.5px var(--cream)}.sh{display:block}.sh p{margin-top:8px}.band .d{font-size:22px}footer{flex-direction:column;gap:6px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.line>span{transform:none}.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.line>span{transform:none}.rv{opacity:1;transform:none}.caret{opacity:1}}
