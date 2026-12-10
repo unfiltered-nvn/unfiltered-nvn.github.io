@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy, terms and payments | NK Digital Services</title>
+<meta name="description" content="Privacy, terms and payment terms for the NK Digital Services portfolio and its live demos.">
+<meta property="og:title" content="Privacy, terms and payments | NK Digital Services">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%2314332a'/%3E%3Ctext x='32' y='43' font-size='28' font-family='Georgia,serif' font-weight='bold' text-anchor='middle' fill='%23f7f3ec'%3ENK%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f7f3ec;
+  --ink:#1b1d19;
+  --muted:#5d6158;
+  --line:#dbd3c4;
+  --brand:#14332a;
+  --accent:#8a5a1e;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px;line-height:1.62;
+}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style","Palatino Linotype","Book Antiqua",serif;font-weight:600;line-height:1.15;letter-spacing:-0.01em;margin:0}
+p{margin:0 0 1em}
+a{color:var(--brand);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 clamp(18px,5vw,40px)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+
+/* header */
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
+.brand{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:18px;font-weight:600;letter-spacing:.01em;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--muted);font-weight:400}
+.nav{display:flex;gap:22px;font-size:14px}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--brand);text-decoration:underline}
+@media(max-width:620px){.nav{display:none}}
+
+/* hero */
+.hero{padding:clamp(40px,7vw,84px) 0 clamp(32px,5vw,56px)}
+.hero .grid{display:grid;grid-template-columns:1.5fr 0.9fr;gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(30px,4.6vw,50px);margin-bottom:18px}
+.hero .lead{font-size:clamp(17px,2.1vw,20px);color:#33362f;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 14px}
+.btn{display:inline-block;padding:13px 22px;font-size:15px;font-weight:600;text-decoration:none;border:1px solid var(--brand);border-radius:2px}
+.btn.primary{background:var(--brand);color:var(--paper)}
+.btn.primary:hover{background:#0d241d;color:var(--paper)}
+.btn.plain{background:transparent;color:var(--brand)}
+.btn.plain:hover{background:#efe9dc;color:var(--brand)}
+.fine{font-size:14px;color:var(--muted)}
+figure{margin:0}
+.shot img{width:100%;height:auto;display:block;border:1px solid var(--line);background:#fff}
+.shot figcaption{font-size:13px;color:var(--muted);margin-top:9px;line-height:1.45}
+.portrait{width:180px;height:auto;display:block;border:1px solid var(--line);margin-bottom:14px}
+@media(max-width:760px){
+  .hero .grid{grid-template-columns:1fr}
+  .shot{max-width:300px}
+}
+
+/* sections */
+section{padding:clamp(34px,5vw,58px) 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(23px,3vw,30px);margin-bottom:10px}
+.sub{color:var(--muted);max-width:38em;margin-bottom:26px}
+
+/* work list */
+.work{list-style:none;margin:0;padding:0}
+.work li{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:52px 1fr auto;gap:18px;align-items:start}
+.work li:first-child{border-top:0}
+.num{font-family:Georgia,"Iowan Old Style",serif;font-size:15px;color:var(--accent);padding-top:3px}
+.work h3{font-size:19px;margin-bottom:4px}
+.work .meta{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.work p{margin:0;font-size:15.5px;color:#3b3f37;max-width:44em}
+.open{white-space:nowrap;font-size:14px;font-weight:600;padding-top:3px}
+@media(max-width:620px){
+  .work li{grid-template-columns:34px 1fr;gap:12px}
+  .open{grid-column:2;padding-top:6px}
+}
+
+/* includes */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,34px)}
+.cols h3{font-size:16.5px;margin-bottom:8px}
+.cols ul{margin:0;padding-left:18px;font-size:15.5px;color:#3b3f37}
+.cols li{margin-bottom:6px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:52px 1fr;gap:18px}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(s);font-family:Georgia,"Iowan Old Style",serif;color:var(--accent);font-size:15px;padding-top:3px}
+.steps h3{font-size:17px;margin-bottom:3px}
+.steps p{margin:0;font-size:15.5px;color:#3b3f37;max-width:46em}
+
+/* about + contact */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,52px);align-items:start}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.contact p{font-size:16px}
+.contact .btn{margin-top:8px}
+blockquote{margin:0;padding:0;font-family:Georgia,"Iowan Old Style",serif;font-size:19px;line-height:1.5;color:#2b2e27}
+blockquote footer{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:13.5px;color:var(--muted);margin-top:10px}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding:26px 0 40px;font-size:14px;color:var(--muted)}
+.foot .row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.foot a{color:var(--muted)}
+.foot a:hover{color:var(--brand)}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <a class="brand" href="/work/">NK Digital Services <span>· Naveen</span></a>
+    <nav class="nav">
+      <a href="/work/#work">Live work</a>
+      <a href="/work/#how">How it works</a>
+      <a href="/work/#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap" style="padding-top:clamp(34px,6vw,64px);padding-bottom:clamp(20px,4vw,40px)">
+  <p class="eyebrow">Legal</p>
+  <h1 style="font-size:clamp(28px,4vw,42px)">Privacy, terms and payments</h1>
+  <p class="fine" style="margin-top:14px">Last updated 10 December 2026. These pages cover the work shown at unfiltered-nvn.github.io/work and the live demo links on it.</p>
+</div>
+
+<section id="privacy">
+  <div class="wrap">
+    <h2>Privacy</h2>
+    <p class="sub">Short version: this site collects nothing.</p>
+    <p><strong>What this site collects.</strong> Nothing. There are no accounts, no contact forms, no cookies, no analytics, no advertising pixels and no tracking scripts. The page does not load third party fonts or embeds.</p>
+    <p><strong>Hosting.</strong> The site is hosted on GitHub Pages. Like any web server, GitHub may keep standard request logs, such as IP address, browser and time of the request, for security and abuse prevention. Those logs sit with GitHub, not with me, and GitHub's own privacy statement applies to them.</p>
+    <p><strong>Links to other sites.</strong> This site links to Instagram and to the live demos. Once you open another site, that site's privacy policy applies, not this one.</p>
+    <p><strong>Your data.</strong> Because I collect nothing here, there is nothing to correct or delete. If you message me on Instagram, the message stays in my Instagram inbox. Ask me to delete it and I will delete it.</p>
+    <p><strong>If this changes.</strong> If I ever add a form, analytics or a chat widget, this page will list what it collects and ask for your consent before anything loads.</p>
+    <p><strong>Who to contact.</strong> Naveen, NK Digital Services, Rajasthan, India. Message me on <a href="https://www.instagram.com/unfiltered_nvn/" target="_blank" rel="noopener">Instagram</a> for anything about this page.</p>
+  </div>
+</section>
+
+<section id="terms">
+  <div class="wrap">
+    <h2>Terms</h2>
+    <p><strong>What this site is.</strong> A portfolio for NK Digital Services. It shows sample websites and chat assistants I built, and links to the live versions so you can try them.</p>
+    <p><strong>Samples are samples.</strong> The cafe and the gym in the assistant demo are made up businesses, and their names, prices and offers are not real. The other demos were built for real shops and students and are shown here as work samples.</p>
+    <p><strong>Nothing is sold here.</strong> There is no checkout and no payment on this site. If you want a website or an assistant, we agree the scope and the price in writing first.</p>
+    <p><strong>The work belongs to me.</strong> The designs and code in these demos are mine. Please do not copy a demo or its code for your own use without asking me in writing.</p>
+    <p><strong>No promises of results.</strong> The demos show what the work looks like and how it behaves. They are not a promise of sales, rankings or any particular result for your shop.</p>
+    <p><strong>Law.</strong> Indian law applies to this site and to any work agreed through it.</p>
+  </div>
+</section>
+
+<section id="payments">
+  <div class="wrap">
+    <h2>Payments and refunds</h2>
+    <p><strong>No payments on this site.</strong> There is no checkout, no card form and no payment link on this page.</p>
+    <p><strong>For a project.</strong> Scope, price, timeline, any advance, and the refund and cancellation terms for that project are agreed in writing on WhatsApp or email before work starts. Those agreed terms apply to that project.</p>
+    <p><strong>Cancellation.</strong> If a project is cancelled, the refund follows the terms agreed for that project. Nothing written on this page changes them.</p>
+    <p><strong>Business details.</strong> NK Digital Services, Rajasthan, India. For the full postal address and the name to put on a payment, message me on <a href="https://www.instagram.com/unfiltered_nvn/" target="_blank" rel="noopener">Instagram</a> before you pay anything.</p>
+  </div>
+</section>
+
+<div class="foot">
+  <div class="wrap row">
+    <span>NK Digital Services · Rajasthan, India</span>
+    <span><a href="/work/">Back to the portfolio</a></span>
+    <span>Last updated 10 December 2026</span>
+  </div>
+</div>
+
+
+</body>
+</html>
