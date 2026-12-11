@@ -21,8 +21,9 @@
 window.SITE_CONFIG = {
   nameLatin:   "Monu E Mitra",
   centreName:  "मोनू ई-मित्र",
-  branding:    "Vakrangee Kendra · e-Mitra / CSC Center",
-  tagline:     "सरकारी और ऑनलाइन काम, एक ही छत के नीचे।",
+  branding:    "वक्रांगी केंद्र एंड ई मित्र / CSC सेवा केंद्र",
+  tagline:     "एक ही छत के नीचे — सरकारी व गैर-सरकारी सभी ऑनलाइन सेवाएँ।",
+  operator:    "मोनू राजपूत",
   taglineEn:   "Now all online work under one roof",
   phoneDisplay:"+91 96609 69596",
   phoneDigits: "9660969596",
@@ -240,6 +241,42 @@ html.anim .reveal{opacity:0;transform:translateY(22px)}
   html{scroll-behavior:auto}
   html.anim .reveal{opacity:1;transform:none}
 }
+/* ---------- categories (accordion) ---------- */
+.hero-op{margin-top:8px;font-size:13.5px;color:var(--ink-mute)}
+.hero-op b{color:var(--lime);font-weight:700}
+.svc-tools{margin-top:26px}
+.search{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:0 14px;height:50px}
+.search svg{width:18px;height:18px;color:var(--ink-mute);flex:none}
+.search input{border:0;background:transparent;outline:0;color:#fff;font-family:var(--font);font-size:15px;width:100%;height:100%;padding:0}
+.search input::placeholder{color:var(--ink-mute)}
+.cats{display:grid;grid-template-columns:1fr;gap:10px;margin-top:22px}
+@media(min-width:760px){.cats{grid-template-columns:1fr 1fr;gap:12px;align-items:start}}
+.cat{
+  background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.03) 100%);
+  border:1px solid var(--card-line);border-radius:16px;overflow:hidden;scroll-margin-top:90px;
+  transition:border-color .2s ease, box-shadow .2s ease;
+}
+.cat[open]{border-color:rgba(201,255,87,.34);box-shadow:0 0 0 1px rgba(201,255,87,.10), 0 22px 44px -34px rgba(201,255,87,.55)}
+.cat summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;padding:14px 15px;font-size:15.3px;font-weight:700;color:#fff;line-height:1.45}
+.cat summary::-webkit-details-marker{display:none}
+.cat .cat-t{flex:1;min-width:0}
+.cat .ico{width:36px;height:36px;border-radius:11px;flex:none;display:grid;place-items:center;background:rgba(124,92,255,.18);border:1px solid rgba(124,92,255,.34);color:var(--violet-soft)}
+.cat .ico svg{width:18px;height:18px}
+.cat .cnt{flex:none;font-size:11.5px;font-weight:700;color:var(--lime);background:rgba(201,255,87,.12);border:1px solid rgba(201,255,87,.3);border-radius:999px;padding:1px 9px;line-height:1.7}
+.cat .chev{width:22px;height:22px;flex:none;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);position:relative;transition:transform .22s ease, background .2s ease, border-color .2s ease}
+.cat .chev::before,.cat .chev::after{content:"";position:absolute;background:var(--ink-soft);border-radius:2px}
+.cat .chev::before{left:6px;right:6px;top:10px;height:1.6px}
+.cat .chev::after{top:6px;bottom:6px;left:10px;width:1.6px;transition:opacity .2s ease}
+.cat[open] .chev{transform:rotate(180deg);background:rgba(201,255,87,.16);border-color:rgba(201,255,87,.4)}
+.cat[open] .chev::after{opacity:0}
+.svc-list{list-style:none;margin:0;padding:2px 15px 12px;border-top:1px dashed rgba(255,255,255,.12)}
+.svc-list li{position:relative;padding:8px 0 8px 23px;font-size:14px;color:var(--ink-soft);line-height:1.65;border-bottom:1px solid rgba(255,255,255,.06)}
+.svc-list li:last-child{border-bottom:0}
+.svc-list li::before{content:"";position:absolute;left:5px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--lime);opacity:.75}
+.empty{display:none;padding:24px 0;color:var(--ink-mute);font-size:14.5px}
+.empty.on{display:block}
+.svc-note{font-size:13.5px;color:var(--ink-mute);max-width:64ch;margin-top:20px}
+
 </style>
 </head>
 
@@ -259,8 +296,9 @@ html.anim .reveal{opacity:0;transform:translateY(22px)}
 
     <span class="eyebrow">e-Mitra · CSC · वाकरंजी केंद्र</span>
     <h1 class="hero-title" data-cfg="centreName">मोनू ई-मित्र</h1>
-    <p class="hero-promise"><b data-cfg="tagline">सरकारी और ऑनलाइन काम, एक ही छत के नीचे।</b><br>
-      जन आधार से लेकर बिजली बिल, पेंशन और पैसे निकालने तक — सब यहीं। क्या लेकर आना है और कितनी देर लगेगी, नीचे साफ़ लिखा है।</p>
+    <p class="hero-op">संचालक: <b data-cfg="operator">मोनू राजपूत</b></p>
+    <p class="hero-promise"><b data-cfg="tagline">एक ही छत के नीचे — सरकारी व गैर-सरकारी सभी ऑनलाइन सेवाएँ।</b><br>
+      सरकारी भर्ती के फॉर्म से लेकर आधार, पैन, पासपोर्ट, किसान योजनाएँ, बिल भुगतान और ऑनलाइन आवेदन तक — सब यहीं। नीचे चौदह श्रेणियों में हर सेवा लिखी है।</p>
 
     <div class="hero-actions">
       <a class="btn btn-primary" id="waHero" href="#" rel="noopener">
@@ -291,121 +329,245 @@ html.anim .reveal{opacity:0;transform:translateY(22px)}
 </header>
 
 <section class="section services" id="services">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="i-doc" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h7.2L18.6 8v13.2H6V2.8Z"/><path d="M13 2.8V8h5.6M9 12.4h6M9 16h4.4"/></g>
+<g id="i-grad" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 9.2 12 5.2l9.4 4-9.4 4-9.4-4Z"/><path d="M6.6 10.8v4.1c0 1.6 2.4 2.9 5.4 2.9s5.4-1.3 5.4-2.9v-4.1"/><path d="M20.4 10v4.4"/></g>
+<g id="i-leaf" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c0 8.2-5.2 13-13 13H4c0-8.2 5.2-13 13-13h3Z"/><path d="M4 20c1.8-5.2 6-8.4 11.2-9.4"/></g>
+<g id="i-card" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8" cy="11" r="2.2"/><path d="M4.8 16.4c.7-1.4 1.9-2.1 3.2-2.1s2.5.7 3.2 2.1M14.5 10h4.2M14.5 13.4h4.2"/></g>
+<g id="i-car" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.2v-3l2.1-5.2h11.8L20 13.2v3"/><rect x="3" y="15.4" width="18" height="3.6" rx="1.6"/><circle cx="7.6" cy="19.4" r="1.6"/><circle cx="16.4" cy="19.4" r="1.6"/></g>
+<g id="i-pass" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.2" y="2.8" width="15.6" height="18.4" rx="2.6"/><circle cx="12" cy="9.8" r="2.5"/><path d="M8.2 17.4c.8-1.6 2.1-2.4 3.8-2.4s3 .8 3.8 2.4"/></g>
+<g id="i-wallet" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="6" width="18.4" height="13" rx="3"/><path d="M2.8 10.4h18.4M16.6 14.6h1.9"/></g>
+<g id="i-cert" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="3.8" width="17.6" height="11.4" rx="2"/><path d="M6.8 7.6h10.4M6.8 11h6"/><path d="M15.2 15.2v5.2l2.4-1.5 2.4 1.5v-5.2"/></g>
+<g id="i-bolt" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 2.8 5.5 13.4h5.1l-.8 7.8 7.7-10.6h-5.1l.8-7.8Z"/></g>
+<g id="i-brief" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="7" width="18.4" height="12.6" rx="2.6"/><path d="M8.6 7V4.6h6.8V7M2.8 12.6h18.4"/></g>
+<g id="i-printer" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.4h10V8"/><rect x="3.4" y="8" width="17.2" height="7.6" rx="2"/><path d="M7 13.4h10v7.2H7z"/></g>
+<g id="i-home" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 11 12 4l8.4 7"/><path d="M6.4 10.4V20h11.2v-9.6"/><path d="M10.2 20v-4.4h3.6V20"/></g>
+<g id="i-shield" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 4.8 6v5.2c0 4.3 3 7.6 7.2 9.6 4.2-2 7.2-5.3 7.2-9.6V6L12 3.2Z"/><path d="M8.8 11.8l2.3 2.3 4-4.2"/></g>
+<g id="i-help" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M9.7 9.4a2.4 2.4 0 1 1 3.5 2.2c-.8.4-1.2 1-1.2 1.9v.3"/><path d="M12 16.9h.01"/></g>
+<g id="i-search" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="M15.8 15.8 20.4 20.4"/></g>
+</defs></svg>
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow">सेवाएँ</span>
-      <h2>कौन-कौन से काम होते हैं</h2>
-      <p>हर कार्ड में लिखा है — काम क्या है, कौन से दस्तावेज़ लगेंगे, और काउंटर पर कितनी देर लगेगी।</p>
+      <h2>14 श्रेणियाँ, एक ही छत के नीचे</h2>
+      <p>सरकारी और गैर-सरकारी, सभी ऑनलाइन सेवाएँ। अपनी श्रेणी पर टैप करें — उसके अंदर के सारे काम खुल जाएँगे। ऊपर सर्च में सेवा का नाम लिख कर भी ढूँढ़ सकते हैं।</p>
     </div>
 
-    <div class="grid">
-      <article class="card">
-        <h3>जन आधार कार्ड</h3>
-        <p class="what">नया कार्ड बनवाना, नाम-पता सुधार, सदस्य जोड़ना या कार्ड की नई कॉपी।</p>
-        <p class="docs"><span class="lb">दस्तावेज़</span>आधार कार्ड, परिवार के सदस्यों के आधार, निवास का प्रमाण, मोबाइल नंबर</p>
-        <span class="time">लगभग 15–20 मिनट</span>
-      </article>
-
-      <article class="card">
-        <h3>आयुष्मान कार्ड</h3>
-        <p class="what">PM-JAY का कार्ड बनवाना और उसमें सुधार करवाना।</p>
-        <p class="docs"><span class="lb">दस्तावेज़</span>राशन कार्ड या जन आधार, आधार कार्ड, मोबाइल नंबर</p>
-        <span class="time">लगभग 10–15 मिनट</span>
-      </article>
-
-      <article class="card">
-        <h3>बिजली और पानी का बिल</h3>
-        <p class="what">बिल जमा करना, पुरानी रसीद निकालना, नया कनेक्शन की अर्जी।</p>
-        <p class="docs"><span class="lb">दस्तावेज़</span>उपभोक्ता संख्या (K नंबर) या पुरानी रसीद, मोबाइल नंबर</p>
-        <span class="time">लगभग 5 मिनट</span>
-      </article>
-
-      <article class="card">
-        <h3>पेंशन — आवेदन और स्थिति</h3>
-        <p class="what">वृद्धावस्था, विधवा और दिव्यांग पेंशन का फॉर्म, साथ में स्थिति की जानकारी।</p>
-        <p class="docs"><span class="lb">दस्तावेज़</span>जन आधार, आधार, बैंक पासबुक की कॉपी, पासपोर्ट साइज़ फोटो</p>
-        <span class="time">लगभग 20–30 मिनट</span>
-      </article>
-
-      <article class="card">
-        <h3>PAN कार्ड</h3>
-        <p class="what">नया PAN, सुधार और e-PAN की कॉपी।</p>
-        <p class="docs"><span class="lb">दस्तावेज़</span>आधार कार्ड, फोटो, मोबाइल नंबर, हस्ताक्षर</p>
-        <span class="time">लगभग 15 मिनट</span>
-      </article>
-
-      <article class="card">
-        <h3>आधार अपडेट</h3>
-        <p class="what">मोबाइल नंबर, पता, नाम और जन्मतिथि में सुधार की अर्जी।</p>
-        <p class="docs"><span class="lb">दस्तावेज़</span>आधार कार्ड, पते का प्रमाण, मोबाइल नंबर</p>
-        <span class="time">लगभग 15 मिनट</span>
-      </article>
-
-      <article class="card">
-        <h3>e-Shram कार्ड</h3>
-        <p class="what">असंगठित कामगारों का e-Shram रजिस्ट्रेशन और कार्ड डाउनलोड।</p>
-        <p class="docs"><span class="lb">दस्तावेज़</span>आधार कार्ड, बैंक खाता संख्या, मोबाइल नंबर</p>
-        <span class="time">लगभग 10 मिनट</span>
-      </article>
-
-      <article class="card">
-        <h3>AEPS — पैसे निकालना / जमा करना</h3>
-        <p class="what">आधार से बैंक खाते से पैसे निकालना, जमा करना और बैलेंस देखना।</p>
-        <p class="docs"><span class="lb">दस्तावेज़</span>आधार कार्ड (बैंक खाते से जुड़ा होना चाहिए), पैसे या खाता संख्या</p>
-        <span class="time">लगभग 5 मिनट</span>
-      </article>
-
-      <article class="card">
-        <h3>मनी ट्रांसफर</h3>
-        <p class="what">किसी भी बैंक खाते में पैसे भेजना (DMT)।</p>
-        <p class="docs"><span class="lb">दस्तावेज़</span>आधार या खाताधारक का नाम और खाता संख्या, IFSC, मोबाइल नंबर</p>
-        <span class="time">लगभग 5 मिनट</span>
-      </article>
-
-      <article class="card">
-        <h3>मोबाइल रिचार्ज</h3>
-        <p class="what">सभी कंपनियों का प्रीपेड रिचार्ज और DTH रिचार्ज।</p>
-        <p class="docs"><span class="lb">दस्तावेज़</span>मोबाइल नंबर और पैसे</p>
-        <span class="time">लगभग 2 मिनट</span>
-      </article>
-
-      <article class="card">
-        <h3>रेलवे और बस टिकट</h3>
-        <p class="what">ट्रेन का आरक्षण, बस टिकट और पुरानी बुकिंग की स्थिति।</p>
-        <p class="docs"><span class="lb">दस्तावेज़</span>यात्री का नाम, उम्र, आधार नंबर, यात्रा की तारीख़</p>
-        <span class="time">लगभग 10–15 मिनट</span>
-      </article>
-
-      <article class="card">
-        <h3>बीमा (Insurance)</h3>
-        <p class="what">PMJJBY, PMSBY जैसी सरकारी बीमा योजनाओं का फॉर्म और जानकारी।</p>
-        <p class="docs"><span class="lb">दस्तावेज़</span>आधार कार्ड, बैंक पासबुक, नामांकित व्यक्ति की जानकारी</p>
-        <span class="time">लगभग 10 मिनट</span>
-      </article>
-
-      <article class="card">
-        <h3>फॉर्म भरना</h3>
-        <p class="what">भर्ती, परीक्षा, छात्रवृत्ति और सरकारी योजनाओं के ऑनलाइन फॉर्म।</p>
-        <p class="docs"><span class="lb">दस्तावेज़</span>आधार, फोटो, हस्ताक्षर, शैक्षणिक दस्तावेज़, मोबाइल नंबर</p>
-        <span class="time">लगभग 15–25 मिनट</span>
-      </article>
-
-      <article class="card">
-        <h3>राशन कार्ड</h3>
-        <p class="what">नया राशन कार्ड, सदस्य जोड़ना-हटाना और कार्ड की कॉपी।</p>
-        <p class="docs"><span class="lb">दस्तावेज़</span>जन आधार, सदस्यों के आधार, पुराना राशन कार्ड (अगर है)</p>
-        <span class="time">लगभग 20–30 मिनट</span>
-      </article>
-
-      <article class="card">
-        <h3>प्रिंट, स्कैन और फोटोकॉपी</h3>
-        <p class="what">दस्तावेज़ की कॉपी, स्कैन, फोटो प्रिंट और ऑनलाइन फॉर्म की प्रिंट।</p>
-        <p class="docs"><span class="lb">दस्तावेज़</span>फाइल — मोबाइल, पेन ड्राइव या कागज़ की कॉपी</p>
-        <span class="time">लगभग 2–5 मिनट</span>
-      </article>
+    <div class="svc-tools">
+      <label class="search">
+        <svg><use href="#i-search"/></svg>
+        <input type="search" id="svcSearch" placeholder="सेवा खोजें — आधार, पैन, पासपोर्ट, छात्रवृत्ति…" aria-label="सेवा खोजें">
+      </label>
     </div>
 
-    <p class="svc-note">दस्तावेज़ों की सूची सरकारी नियमों के हिसाब से बदल सकती है। काम शुरू करने से पहले एक बार फोन पर पूछ लें, ताकि कागज़ अधूरे न रहें।</p>
+    <div class="cats" id="catList">
+      <details class="cat" id="cat-bharti" data-k="bharti exam recruitment भर्ती परीक्षा cet rpsc rsrb ssb rrb ibps sbi bank ctet reet pet pti bstc bed form">
+        <summary>
+          <span class="ico"><svg><use href="#i-doc"/></svg></span>
+          <span class="cat-t">भर्ती व परीक्षा सेवाएं</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <ul class="svc-list">
+          <li>सभी सरकारी भर्ती फॉर्म</li>
+          <li>CET (12th / ग्रेजुएट)</li>
+          <li>RPSC / RSSB / SSB</li>
+          <li>RRB / IBPS / SBI बैंक भर्ती</li>
+          <li>CTET / REET / PET</li>
+          <li>PTI / BSTC / B.Ed</li>
+          <li>अन्य सभी परीक्षा फॉर्म</li>
+        </ul>
+      </details>
+      <details class="cat" id="cat-shiksha" data-k="education admission शिक्षा प्रवेश rscit tally rct rsat iti mgsu ignou vmou college university course">
+        <summary>
+          <span class="ico"><svg><use href="#i-grad"/></svg></span>
+          <span class="cat-t">शिक्षा व प्रवेश सेवाएं</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <ul class="svc-list">
+          <li>RSCIT (RS-CIT) कोर्स</li>
+          <li>TALLY / RCT / RSAT कोर्स</li>
+          <li>ITI प्रवेश आवेदन</li>
+          <li>MGSU परीक्षा फॉर्म</li>
+          <li>IGNOU / VMOU प्रवेश</li>
+          <li>विश्वविद्यालय व कॉलेज फॉर्म</li>
+          <li>प्रवेश, परीक्षा व पुनर्परीक्षा फॉर्म</li>
+        </ul>
+      </details>
+      <details class="cat" id="cat-krishi" data-k="kisan farmer कृषि किसान किसान सम्मान निधि फसल बीमा subsidy ekyc bhu naksha land record">
+        <summary>
+          <span class="ico"><svg><use href="#i-leaf"/></svg></span>
+          <span class="cat-t">कृषि व किसान सेवाएं</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <ul class="svc-list">
+          <li>Farmer ID (किसान पहचान पत्र)</li>
+          <li>PM किसान सम्मान निधि</li>
+          <li>PM फसल बीमा योजना</li>
+          <li>कृषि विभाग की अन्य योजनाएं</li>
+          <li>बीज / अनुदान / सब्सिडी फॉर्म</li>
+          <li>ई-केवाईसी (e-KYC)</li>
+          <li>भूमि रिकॉर्ड व नक्शा (जमाबंदी)</li>
+        </ul>
+      </details>
+      <details class="cat" id="cat-pehchan" data-k="aadhaar pan voter jan aadhaar ration पहचान आईडी आधार पैन वोटर जनआधार राशन जन्म मृत्यु प्रमाण">
+        <summary>
+          <span class="ico"><svg><use href="#i-card"/></svg></span>
+          <span class="cat-t">पहचान व आईडी सेवाएं</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <ul class="svc-list">
+          <li>आधार अपडेट / सुधार</li>
+          <li>नैन कार्ड (नया / सुधार)</li>
+          <li>माइनर पैन कार्ड (1–18 वर्ष)</li>
+          <li>वोटर कार्ड (नया / सुधार)</li>
+          <li>जनआधार कार्ड सेवाएं</li>
+          <li>राशन कार्ड (नया / सुधार)</li>
+          <li>जन्म / मृत्यु प्रमाण पत्र</li>
+        </ul>
+      </details>
+      <details class="cat" id="cat-rto" data-k="rto vehicle वाहन ड्राइविंग लाइसेंस rc puc insurance road tax fitness transfer">
+        <summary>
+          <span class="ico"><svg><use href="#i-car"/></svg></span>
+          <span class="cat-t">वाहन व RTO सेवाएं</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <ul class="svc-list">
+          <li>ड्राइविंग लाइसेंस (नया / नवीनीकरण)</li>
+          <li>वाहन पंजीकरण / ट्रांसफर</li>
+          <li>PUC (प्रदूषण प्रमाण पत्र)</li>
+          <li>वाहन बीमा (Insurance)</li>
+          <li>रोड टैक्स / फिटनेस</li>
+          <li>RC व अन्य RTO सेवाएं</li>
+        </ul>
+      </details>
+      <details class="cat" id="cat-passport" data-k="passport travel पासपोर्ट यात्रा वीजा पुलिस वेरिफिकेशन">
+        <summary>
+          <span class="ico"><svg><use href="#i-pass"/></svg></span>
+          <span class="cat-t">पासपोर्ट व यात्रा सेवाएं</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <ul class="svc-list">
+          <li>पासपोर्ट आवेदन (नया / नवीनीकरण)</li>
+          <li>पुलिस वेरिफिकेशन</li>
+          <li>अन्य यात्रा संबंधित सेवाएं</li>
+        </ul>
+      </details>
+      <details class="cat" id="cat-banking" data-k="banking aeps dbt balance बैंकिंग वित्तीय आधार भुगतान खाता पैसे बैलेंस">
+        <summary>
+          <span class="ico"><svg><use href="#i-wallet"/></svg></span>
+          <span class="cat-t">बैंकिंग व वित्तीय सेवाएं</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <ul class="svc-list">
+          <li>आधार आधारित भुगतान (AEPS)</li>
+          <li>बैंक खाता खोलना</li>
+          <li>DBT / सरकारी योजनाओं की राशि</li>
+          <li>मिनी स्टेटमेंट / बैलेंस चेक</li>
+          <li>पैसा जमा व निकासी (BC सेवाएं)</li>
+        </ul>
+      </details>
+      <details class="cat" id="cat-yojna" data-k="scheme certificate योजना प्रमाण पत्र आय जाति निवास ews मिशन छात्रवृत्ति विधवा दिव्यांग">
+        <summary>
+          <span class="ico"><svg><use href="#i-cert"/></svg></span>
+          <span class="cat-t">सरकारी योजनाएं व प्रमाण पत्र</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <ul class="svc-list">
+          <li>मिशन योजनाएं (छात्रवृत्ति, विधवा, दिव्यांग, निशक्त)</li>
+          <li>सामाजिक सुरक्षा योजनाएं</li>
+          <li>आय / जाति / निवास प्रमाण पत्र</li>
+          <li>आर्थिक रूप से कमजोर (EWS) प्रमाण पत्र</li>
+          <li>अन्य विभागीय प्रमाण पत्र व योजनाएं</li>
+        </ul>
+      </details>
+      <details class="cat" id="cat-bill" data-k="bill recharge बिल भुगतान रिचार्ज बिजली पानी मोबाइल dth गैस बीमा प्रीमियम">
+        <summary>
+          <span class="ico"><svg><use href="#i-bolt"/></svg></span>
+          <span class="cat-t">बिल भुगतान व रिचार्ज सेवाएं</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <ul class="svc-list">
+          <li>बिजली बिल</li>
+          <li>पानी बिल</li>
+          <li>मोबाइल / DTH रिचार्ज</li>
+          <li>गैस बिल</li>
+          <li>बीमा प्रीमियम</li>
+          <li>अन्य उपयोगिता बिल</li>
+        </ul>
+      </details>
+      <details class="cat" id="cat-scholarship" data-k="scholarship छात्रवृत्ति शैक्षिक सहायता स्कूटी बालिका उच्च शिक्षा समाज कल्याण">
+        <summary>
+          <span class="ico"><svg><use href="#i-brief"/></svg></span>
+          <span class="cat-t">छात्रवृत्ति व शैक्षिक सहायता</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <ul class="svc-list">
+          <li>राजस्थान छात्रवृत्ति योजनाएं</li>
+          <li>बालिका दुर्शा शिक्षा छात्रवृत्ति</li>
+          <li>उच्च शिक्षा छात्रवृत्ति व स्कूटी योजना</li>
+          <li>समाज कल्याण छात्रवृत्ति</li>
+          <li>अन्य शैक्षिक योजनाएं व सहायता</li>
+        </ul>
+      </details>
+      <details class="cat" id="cat-online" data-k="gst itr tax digital signature estamp print scan photo अन्य ऑनलाइन सेवाएं">
+        <summary>
+          <span class="ico"><svg><use href="#i-printer"/></svg></span>
+          <span class="cat-t">अन्य ऑनलाइन सेवाएं</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <ul class="svc-list">
+          <li>GST / ITR (आयकर रिटर्न फाइलिंग)</li>
+          <li>डिजिटल सिग्नेचर / e-Stamp</li>
+          <li>ऑनलाइन दस्तावेज प्रिंट / स्कैन</li>
+          <li>फोटो / पासपोर्ट साइज फोटो</li>
+          <li>ऑनलाइन आवेदन व परामर्श</li>
+        </ul>
+      </details>
+      <details class="cat" id="cat-local" data-k="panchayat nagar निकाय स्थानीय संपत्ति कर जल कर जन्म मृत्यु पंजीकरण प्राम">
+        <summary>
+          <span class="ico"><svg><use href="#i-home"/></svg></span>
+          <span class="cat-t">स्थानीय निकाय सेवाएं</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <ul class="svc-list">
+          <li>पंचायत / नगर निकाय सेवाएं</li>
+          <li>जन्म-मृत्यु पंजीकरण</li>
+          <li>संपत्ति कर / जल कर / अन्य कर</li>
+          <li>ग्राम पंचायत से संबंधित प्रमाण पत्र</li>
+        </ul>
+      </details>
+      <details class="cat" id="cat-bima" data-k="insurance बीमा सुरक्षा जीवन वाहन फसल स्वास्थ्य pmjjby pmsby जीवन ज्योति">
+        <summary>
+          <span class="ico"><svg><use href="#i-shield"/></svg></span>
+          <span class="cat-t">बीमा व सुरक्षा सेवाएं</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <ul class="svc-list">
+          <li>जीवन बीमा / वाहन बीमा</li>
+          <li>फसल बीमा / स्वास्थ्य बीमा</li>
+          <li>प्रधानमंत्री सुरक्षा बीमा योजना</li>
+          <li>प्रधानमंत्री जीवन ज्योति बीमा योजना</li>
+          <li>अन्य बीमा योजनाएं</li>
+        </ul>
+      </details>
+      <details class="cat" id="cat-jansuvidha" data-k="sso jansuvidha जनसुविधा ekyc upload form help सहायता लॉगिन मार्गदर्शन">
+        <summary>
+          <span class="ico"><svg><use href="#i-help"/></svg></span>
+          <span class="cat-t">जनसुविधा सहायता</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <ul class="svc-list">
+          <li>SSO ID बनवाना / लॉगिन सहायता</li>
+          <li>ई-केवाईसी व दस्तावेज अपलोड</li>
+          <li>योजना व आवेदन में मार्गदर्शन</li>
+          <li>फॉर्म भरना</li>
+          <li>रिटेस्ट व रिटेस्ट सहायता</li>
+        </ul>
+      </details>
+    </div>
+
+    <p class="empty" id="svcEmpty">इस नाम से कुछ नहीं मिला। WhatsApp पर पूछ लें — हम बता देंगे कहाँ होगा।</p>
+    <p class="svc-note">दस्तावेज़ और समय हर काम के हिसाब से अलग होते हैं, इसलिए हमने कोई अनुमान नहीं लगाया। पहले WhatsApp या फोन पर पूछ लें — पूरी सूची बता दी जाएगी, ताकि कागज़ अधूरे न रहें।</p>
   </div>
 </section>
 
@@ -498,7 +660,8 @@ html.anim .reveal{opacity:0;transform:translateY(22px)}
   <div class="wrap">
     <div class="nm" data-cfg="nameLatin">Monu E Mitra</div>
     <div data-cfg="branding">Vakrangee Kendra · e-Mitra / CSC Center</div>
-    <div style="margin-top:8px"><span data-cfg="address">मन्नीवाली, ज़िला श्रीगंगानगर, राजस्थान</span> · <span data-cfg="phoneDisplay">+91 96609 69596</span></div>
+    <div style="margin-top:8px">संचालक: <span data-cfg="operator">मोनू राजपूत</span> · <span data-cfg="landlineDisplay">01503-299263</span></div>
+    <div><span data-cfg="address">मन्नीवाली, ज़िला श्रीगंगानगर, राजस्थान</span> · <span data-cfg="phoneDisplay">+91 96609 69596</span></div>
     <div class="demo">Demo site — DigiWorku. नमूने के तौर पर बनाई गई है; सेवाएँ, समय और पता केंद्र की जानकारी के हिसाब से बदले जा सकते हैं।</div>
   </div>
 </footer>
@@ -522,7 +685,7 @@ html.anim .reveal{opacity:0;transform:translateY(22px)}
 (function(){
   var C = window.SITE_CONFIG || {};
   function txt(sel, val){ if(!val) return; document.querySelectorAll('[data-cfg="'+sel+'"]').forEach(function(el){ el.textContent = val; }); }
-  ['nameLatin','centreName','branding','tagline','address','timings','timingsNote','phoneDisplay','landlineDisplay'].forEach(function(k){ txt(k, C[k]); });
+  ['nameLatin','centreName','branding','tagline','address','timings','timingsNote','phoneDisplay','landlineDisplay','operator'].forEach(function(k){ txt(k, C[k]); });
 
   var wa = C.phoneDigits ? 'https://wa.me/91'+String(C.phoneDigits).replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent(C.waText||'नमस्ते!') : '';
   var tel = C.landlineDigits ? 'tel:+'+C.landlineDigits : (C.phoneDigits ? 'tel:+91'+C.phoneDigits : '');
@@ -542,6 +705,31 @@ html.anim .reveal{opacity:0;transform:translateY(22px)}
     else { a.addEventListener('click', function(e){ e.preventDefault(); say('फोन नंबर जल्द जुड़ेगा।'); }); }
   });
   var m = document.getElementById('mapBtn'); if(m) m.href = map;
+
+  // categories: counts + search across every service
+  var cats = Array.prototype.slice.call(document.querySelectorAll('#catList .cat'));
+  var input = document.getElementById('svcSearch');
+  var empty = document.getElementById('svcEmpty');
+  cats.forEach(function(c){
+    var n = c.querySelectorAll('.svc-list li').length;
+    var cnt = document.createElement('span'); cnt.className = 'cnt'; cnt.textContent = n;
+    var sm = c.querySelector('summary'), chev = c.querySelector('.chev');
+    if(sm && chev) sm.insertBefore(cnt, chev); else if(sm) sm.appendChild(cnt);
+  });
+  function applyFilter(){
+    var q = (input && input.value || '').trim().toLowerCase();
+    var shown = 0;
+    cats.forEach(function(c){
+      var hay = (c.textContent + ' ' + (c.dataset.k || '')).toLowerCase();
+      var show = !q || hay.indexOf(q) > -1;
+      c.hidden = !show;
+      if(show){ shown++; if(q) c.open = true; }
+    });
+    if(empty) empty.classList.toggle('on', shown === 0);
+  }
+  if(input) input.addEventListener('input', applyFilter);
+  function openHash(){ var h = (location.hash || '').slice(1); if(!h) return; var t = document.getElementById(h); if(t && t.tagName === 'DETAILS'){ t.open = true; } }
+  window.addEventListener('hashchange', openHash); openHash();
 })();
 </script>
 
