@@ -49,6 +49,11 @@ window.SITE_CONFIG = {
   --lime-deep:#9FE02A;
   --violet:#7C5CFF;
   --violet-soft:#A38BFF;
+  --pink:#FF3D9A;
+  --pink-soft:#FF7FC0;
+  --magenta:#E040FB;
+  --cyan:#22E0FF;
+  --blue:#3B6BFF;
   --radius:20px;
   --font:"Noto Sans Devanagari","Nirmala UI",Mangal,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
@@ -57,8 +62,10 @@ html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{
   margin:0;font-family:var(--font);color:var(--ink);
   background:
-    radial-gradient(90% 60% at 80% -10%, rgba(124,92,255,.35) 0%, rgba(124,92,255,0) 60%),
-    radial-gradient(70% 50% at 0% 20%, rgba(201,255,87,.10) 0%, rgba(201,255,87,0) 55%),
+    radial-gradient(85% 55% at 82% -8%, rgba(224,64,251,.34) 0%, rgba(224,64,251,0) 62%),
+    radial-gradient(75% 50% at 4% 18%, rgba(59,107,255,.30) 0%, rgba(59,107,255,0) 66%),
+    radial-gradient(70% 45% at 92% 46%, rgba(255,61,154,.16) 0%, rgba(255,61,154,0) 60%),
+    radial-gradient(60% 40% at 50% 100%, rgba(124,92,255,.22) 0%, rgba(124,92,255,0) 70%),
     var(--bg);
   font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
@@ -69,16 +76,30 @@ h1,h2,h3{margin:0;line-height:1.28;letter-spacing:-.015em;font-weight:700}
 p{margin:0}
 .eyebrow{
   display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;
-  letter-spacing:.08em;text-transform:uppercase;color:var(--lime);
+  letter-spacing:.08em;text-transform:uppercase;color:var(--pink-soft);
 }
-.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px var(--lime);flex:none}
-.section{padding:46px 0}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 14px var(--pink);flex:none}
+.section{padding:46px 0;position:relative}
+.section::before{
+  content:"";position:absolute;left:-6%;right:-6%;top:-70px;height:150px;pointer-events:none;z-index:0;
+  background:radial-gradient(50% 100% at 50% 0%, rgba(124,92,255,.20) 0%, rgba(124,92,255,0) 72%);
+}
 .section-head{max-width:660px}
-.section-head h2{font-size:clamp(24px,5.6vw,34px);margin-top:12px;color:#fff}
+.section-head h2{
+  font-size:clamp(24px,5.6vw,34px);margin-top:12px;color:#fff;
+  background:linear-gradient(96deg,#FFFFFF 0%,#FFE3F2 32%,var(--pink-soft) 62%,var(--cyan) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
 .section-head p{color:var(--ink-soft);margin-top:12px;font-size:15.5px}
 
 /* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;padding-bottom:8px}
+.hero{
+  position:relative;overflow:hidden;padding-bottom:8px;
+  background:
+    radial-gradient(58% 42% at 80% 6%, rgba(255,61,154,.26) 0%, rgba(255,61,154,0) 64%),
+    radial-gradient(52% 40% at 10% 26%, rgba(34,224,255,.16) 0%, rgba(34,224,255,0) 68%),
+    radial-gradient(46% 36% at 62% 48%, rgba(224,64,251,.20) 0%, rgba(224,64,251,0) 70%);
+}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;opacity:.8}
 .hero .wrap::before{content:"";position:absolute;inset:-30px -20px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(7,5,26,.5) 0%,rgba(7,5,26,.42) 38%,rgba(7,5,26,.88) 100%)}
 .hero::after{
@@ -89,14 +110,14 @@ p{margin:0}
 .brandline{display:flex;align-items:center;gap:13px;padding-bottom:34px;position:relative;z-index:2}
 .mark{
   width:44px;height:44px;border-radius:14px;flex:none;color:#0B0824;font-weight:800;font-size:19px;
-  background:linear-gradient(150deg,var(--lime) 0%,var(--lime-deep) 100%);
-  display:grid;place-items:center;box-shadow:0 10px 30px -12px rgba(201,255,87,.7);
+  background:linear-gradient(150deg,var(--violet) 0%,var(--magenta) 55%,var(--pink) 100%);
+  display:grid;place-items:center;color:#fff;box-shadow:0 10px 30px -12px rgba(224,64,251,.85);
 }
 .brandline .nm{font-weight:700;font-size:15.5px;color:#fff}
 .brandline .sub{font-size:12.5px;color:var(--ink-mute);line-height:1.45}
 h1.hero-title{
   font-size:clamp(34px,9vw,64px);line-height:1.12;letter-spacing:-.03em;margin-top:16px;
-  background:linear-gradient(100deg,#FFFFFF 0%,#F2EEFF 34%,var(--lime) 88%);
+  background:linear-gradient(100deg,#FFFFFF 0%,#FFE0F0 28%,var(--pink) 64%,var(--cyan) 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .hero-promise{margin-top:18px;font-size:clamp(15.5px,4vw,18px);color:var(--ink-soft);max-width:30em}
@@ -110,7 +131,7 @@ h1.hero-title{
   border:1px solid transparent;transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
 }
 .btn:active{transform:translateY(1px)}
-.btn-primary{background:var(--lime);color:#0B0824;box-shadow:0 14px 34px -16px rgba(201,255,87,.85)}
+.btn-primary{background:linear-gradient(150deg,#D9FF7A 0%,var(--lime) 45%,var(--lime-deep) 100%);color:#0B0824;box-shadow:0 14px 34px -14px rgba(201,255,87,.95), 0 0 0 1px rgba(201,255,87,.35)}
 .btn-primary:hover{background:#D6FF7A}
 .btn-ghost{background:rgba(255,255,255,.05);color:#fff;border-color:rgba(255,255,255,.16)}
 .btn-ghost:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.28)}
@@ -121,7 +142,7 @@ h1.hero-title{
   backdrop-filter:blur(8px);
 }
 .fact{background:rgba(11,8,36,.72);padding:16px 18px}
-.fact .k{font-size:11.5px;font-weight:700;color:var(--lime);letter-spacing:.09em;text-transform:uppercase}
+.fact .k{font-size:11.5px;font-weight:700;color:var(--cyan);letter-spacing:.09em;text-transform:uppercase}
 .fact .v{font-size:15.5px;font-weight:600;margin-top:4px;line-height:1.5;color:#fff}
 @media(min-width:640px){
   .hero .wrap{padding-top:44px;padding-bottom:64px}
@@ -150,7 +171,7 @@ h1.hero-title{
 .card h3{font-size:16.5px;color:#fff}
 .card .what{font-size:13.8px;color:var(--ink-soft);line-height:1.68}
 .docs{font-size:13.2px;line-height:1.68;color:var(--ink-soft);border-top:1px dashed rgba(255,255,255,.13);padding-top:11px;margin-top:auto}
-.docs .lb{display:block;font-size:11px;font-weight:700;color:var(--violet-soft);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.docs .lb{display:block;font-size:11px;font-weight:700;color:var(--pink-soft);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
 .time{
   display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
   background:rgba(201,255,87,.12);color:var(--lime);border:1px solid rgba(201,255,87,.28);
@@ -168,7 +189,7 @@ h1.hero-title{
 .checklist li span.sm{display:block;color:var(--ink-mute);font-size:13px}
 .tick{
   width:24px;height:24px;border-radius:50%;flex:none;margin-top:3px;font-size:11.5px;font-weight:800;
-  background:rgba(201,255,87,.14);color:var(--lime);display:grid;place-items:center;border:1px solid rgba(201,255,87,.3);
+  background:linear-gradient(140deg,rgba(34,224,255,.22),rgba(59,107,255,.26));color:#CFF6FF;display:grid;place-items:center;border:1px solid rgba(34,224,255,.42);
 }
 
 /* ---------- info split ---------- */
@@ -194,7 +215,7 @@ h1.hero-title{
   background-size:64px 64px,64px 64px,auto,auto;
 }
 .pin{display:flex;align-items:center;gap:9px;background:rgba(7,5,26,.85);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:8px 15px;font-size:13.5px;font-weight:600;color:#fff;backdrop-filter:blur(6px)}
-.pin::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(201,255,87,.18)}
+.pin::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgba(255,61,154,.2)}
 
 /* ---------- faq ---------- */
 .faq details{border-bottom:1px solid rgba(255,255,255,.09);padding:2px 0}
@@ -203,7 +224,7 @@ h1.hero-title{
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{
   content:"";position:absolute;right:8px;top:26px;width:10px;height:10px;
-  border-right:2px solid var(--lime);border-bottom:2px solid var(--lime);transform:rotate(45deg);transition:transform .2s ease;
+  border-right:2px solid var(--cyan);border-bottom:2px solid var(--cyan);transform:rotate(45deg);transition:transform .2s ease;
 }
 .faq details[open] summary::after{transform:rotate(-135deg);top:31px}
 .faq .ans{padding:0 0 20px;color:var(--ink-soft);font-size:14.5px;line-height:1.85;max-width:66ch}
@@ -243,7 +264,7 @@ html.anim .reveal{opacity:0;transform:translateY(22px)}
 }
 /* ---------- categories (accordion) ---------- */
 .hero-op{margin-top:8px;font-size:13.5px;color:var(--ink-mute)}
-.hero-op b{color:var(--lime);font-weight:700}
+.hero-op b{color:var(--pink-soft);font-weight:700}
 .svc-tools{margin-top:26px}
 .search{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:0 14px;height:50px}
 .search svg{width:18px;height:18px;color:var(--ink-mute);flex:none}
@@ -256,23 +277,31 @@ html.anim .reveal{opacity:0;transform:translateY(22px)}
   border:1px solid var(--card-line);border-radius:16px;overflow:hidden;scroll-margin-top:90px;
   transition:border-color .2s ease, box-shadow .2s ease;
 }
-.cat[open]{border-color:rgba(201,255,87,.34);box-shadow:0 0 0 1px rgba(201,255,87,.10), 0 22px 44px -34px rgba(201,255,87,.55)}
+.cat[open]{border-color:rgba(255,61,154,.42);box-shadow:0 0 0 1px rgba(255,61,154,.14), 0 22px 44px -30px rgba(224,64,251,.7)}
 .cat summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;padding:14px 15px;font-size:15.3px;font-weight:700;color:#fff;line-height:1.45}
 .cat summary::-webkit-details-marker{display:none}
 .cat .cat-t{flex:1;min-width:0}
-.cat .ico{width:36px;height:36px;border-radius:11px;flex:none;display:grid;place-items:center;background:rgba(124,92,255,.18);border:1px solid rgba(124,92,255,.34);color:var(--violet-soft)}
+.cat .ico{
+  width:36px;height:36px;border-radius:11px;flex:none;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(140deg,rgba(124,92,255,.95) 0%,rgba(224,64,251,.9) 60%,rgba(255,61,154,.9) 100%);
+  border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 22px -12px rgba(224,64,251,.9);
+}
 .cat .ico svg{width:18px;height:18px}
-.cat .cnt{flex:none;font-size:11.5px;font-weight:700;color:var(--lime);background:rgba(201,255,87,.12);border:1px solid rgba(201,255,87,.3);border-radius:999px;padding:1px 9px;line-height:1.7}
+.cat .cnt{
+  flex:none;font-size:11.5px;font-weight:700;color:#BFF4FF;border-radius:999px;padding:1px 9px;line-height:1.7;
+  background:linear-gradient(135deg,rgba(34,224,255,.20),rgba(59,107,255,.22));
+  border:1px solid rgba(34,224,255,.42);box-shadow:0 0 14px -4px rgba(34,224,255,.75);
+}
 .cat .chev{width:22px;height:22px;flex:none;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);position:relative;transition:transform .22s ease, background .2s ease, border-color .2s ease}
 .cat .chev::before,.cat .chev::after{content:"";position:absolute;background:var(--ink-soft);border-radius:2px}
 .cat .chev::before{left:6px;right:6px;top:10px;height:1.6px}
 .cat .chev::after{top:6px;bottom:6px;left:10px;width:1.6px;transition:opacity .2s ease}
-.cat[open] .chev{transform:rotate(180deg);background:rgba(201,255,87,.16);border-color:rgba(201,255,87,.4)}
+.cat[open] .chev{transform:rotate(180deg);background:rgba(34,224,255,.16);border-color:rgba(34,224,255,.45)}
 .cat[open] .chev::after{opacity:0}
 .svc-list{list-style:none;margin:0;padding:2px 15px 12px;border-top:1px dashed rgba(255,255,255,.12)}
 .svc-list li{position:relative;padding:8px 0 8px 23px;font-size:14px;color:var(--ink-soft);line-height:1.65;border-bottom:1px solid rgba(255,255,255,.06)}
 .svc-list li:last-child{border-bottom:0}
-.svc-list li::before{content:"";position:absolute;left:5px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--lime);opacity:.75}
+.svc-list li::before{content:"";position:absolute;left:5px;top:15px;width:6px;height:6px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px rgba(255,61,154,.7)}
 .empty{display:none;padding:24px 0;color:var(--ink-mute);font-size:14.5px}
 .empty.on{display:block}
 .svc-note{font-size:13.5px;color:var(--ink-mute);max-width:64ch;margin-top:20px}
@@ -758,24 +787,38 @@ function initScene(){
   const group = new THREE.Group();
   scene.add(group);
 
-  // main knot — lime wireframe
+  // main knot — violet -> magenta -> pink gradient (per-vertex colours)
+  const knotGeo = new THREE.TorusKnotGeometry(1.28, 0.34, 150, 20, 2, 3);
+  const kpos = knotGeo.attributes.position;
+  const kcol = new Float32Array(kpos.count * 3);
+  const cA = new THREE.Color(0x7C5CFF), cB = new THREE.Color(0xE040FB), cC = new THREE.Color(0xFF3D9A);
+  let minY = Infinity, maxY = -Infinity;
+  for(let i=0;i<kpos.count;i++){ const y = kpos.getY(i); if(y<minY)minY=y; if(y>maxY)maxY=y; }
+  const tmp = new THREE.Color();
+  for(let i=0;i<kpos.count;i++){
+    const t = (kpos.getY(i) - minY) / Math.max(maxY - minY, 0.0001);
+    if(t < 0.5){ tmp.copy(cA).lerp(cB, t * 2); } else { tmp.copy(cB).lerp(cC, (t - 0.5) * 2); }
+    kcol[i*3] = tmp.r; kcol[i*3+1] = tmp.g; kcol[i*3+2] = tmp.b;
+  }
+  knotGeo.setAttribute('color', new THREE.BufferAttribute(kcol, 3));
   const knot = new THREE.Mesh(
-    new THREE.TorusKnotGeometry(1.28, 0.34, 150, 20, 2, 3),
-    new THREE.MeshBasicMaterial({color:0xC9FF57, wireframe:true, transparent:true, opacity:0.45})
+    knotGeo,
+    new THREE.MeshBasicMaterial({vertexColors:true, wireframe:true, transparent:true, opacity:0.62})
   );
   group.add(knot);
+
 
   // inner icosahedron — violet
   const core = new THREE.Mesh(
     new THREE.IcosahedronGeometry(0.72, 0),
-    new THREE.MeshBasicMaterial({color:0x7C5CFF, wireframe:true, transparent:true, opacity:0.7})
+    new THREE.MeshBasicMaterial({color:0x22E0FF, wireframe:true, transparent:true, opacity:0.72})
   );
   group.add(core);
 
   // orbit ring
   const ring = new THREE.Mesh(
     new THREE.TorusGeometry(2.15, 0.008, 6, 120),
-    new THREE.MeshBasicMaterial({color:0xA38BFF, transparent:true, opacity:0.5})
+    new THREE.MeshBasicMaterial({color:0xFF3D9A, transparent:true, opacity:0.55})
   );
   ring.rotation.x = Math.PI/2.6;
   group.add(ring);
@@ -793,7 +836,7 @@ function initScene(){
   }
   const pGeo = new THREE.BufferGeometry();
   pGeo.setAttribute('position', new THREE.BufferAttribute(pos,3));
-  const points = new THREE.Points(pGeo, new THREE.PointsMaterial({color:0xE8E2FF, size:0.035, transparent:true, opacity:0.55}));
+  const points = new THREE.Points(pGeo, new THREE.PointsMaterial({color:0xFFE3F2, size:0.035, transparent:true, opacity:0.6}));
   scene.add(points);
 
   function size(){
