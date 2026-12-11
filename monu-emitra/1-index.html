@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>मोनू ई-मित्र — सभी सरकारी सेवाएँ, एक ही जगह</title>
+<meta name="description" content="मोनू ई-मित्र सेवा केंद्र, मन्नीवाली (श्रीगंगानगर) — जन आधार, आयुष्मान, बिजली बिल, पेंशन, PAN, e-Shram, AEPS, फॉर्म भरना। कौन से दस्तावेज़ लगेंगे और कितना समय लगेगा, सब एक जगह।">
+<meta name="theme-color" content="#0B6E4F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="मोनू ई-मित्र — सभी सरकारी सेवाएँ, एक ही जगह">
+<meta property="og:description" content="जन आधार, आयुष्मान, बिजली बिल, पेंशन, PAN, e-Shram, AEPS — क्या लेकर आना है और कितना समय लगेगा, सब एक जगह।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230B6E4F'/%3E%3Ctext x='16' y='23' font-size='17' text-anchor='middle' fill='%23fff' font-family='serif'%3E%E0%A4%AE%3C/text%3E%3C/svg%3E">
+
+<!--
+  ============================================================
+   एक ही जगह बदलना है — नीचे CONFIG में
+   (नाम, फोन, व्हाट्सएप, पता, समय — पूरी साइट इन्हीं से चलती है)
+  ============================================================
+-->
+<script>
+window.SITE_CONFIG = {
+  nameLatin:   "Monu E Mitra",
+  centreName:  "मोनू ई-मित्र",
+  branding:    "Vakrangee Kendra · e-Mitra / CSC Center",
+  tagline:     "सभी सरकारी सेवाएँ, एक ही जगह।",
+  phoneDisplay:"+91 96609 69596",
+  phoneDigits: "9660969596",
+  landlineDisplay:"01503-299263",
+  landlineDigits: "911503299263",
+  address:     "मन्नीवाली, ज़िला श्रीगंगानगर, राजस्थान",
+  mapQuery:    "Manniwali, Sri Ganganagar, Rajasthan",
+  openTime:    "09:00",
+  closeTime:   "19:00",
+  closedDays:  [0],
+  waText:      "नमस्ते! मुझे मोनू ई-मित्र से एक काम करवाना है।"
+};
+</script>
+<style>
+:root{
+  --ink:#131A17;
+  --ink-soft:#48564F;
+  --ink-mute:#77857E;
+  --line:#E4DFD3;
+  --line-strong:#D3CCBB;
+  --bg:#FBFAF6;
+  --card:#FFFFFF;
+  --accent:#0B6E4F;
+  --accent-deep:#07452F;
+  --accent-wash:#EBF4EF;
+  --gold:#B8862F;
+  --radius:18px;
+  --shadow-sm:0 1px 2px rgba(19,26,23,.05);
+  --shadow:0 1px 2px rgba(19,26,23,.05), 0 18px 36px -26px rgba(19,26,23,.45);
+  --font:"Noto Sans Devanagari","Nirmala UI",Mangal,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --display:"Noto Serif Devanagari","Noto Sans Devanagari",Georgia,serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);
+  font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{margin:0;line-height:1.32;letter-spacing:-.005em;font-weight:700}
+p{margin:0}
+.display{font-family:var(--display);font-weight:700;letter-spacing:-.01em;line-height:1.3}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-deep)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.section{padding:52px 0}
+.section-head{max-width:620px}
+.section-head h2{font-size:clamp(24px,5.6vw,33px);margin-top:12px}
+.section-head p{color:var(--ink-soft);margin-top:12px;font-size:15.5px}
+@media(min-width:700px){.section{padding:70px 0}}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(251,250,246,.88);
+  backdrop-filter:saturate(150%) blur(14px);border-bottom:1px solid var(--line);
+}
+.topbar .in{display:flex;align-items:center;gap:10px;min-height:60px;padding-top:9px;padding-bottom:9px}
+.mark{
+  width:38px;height:38px;border-radius:12px;flex:none;color:#fff;
+  background:linear-gradient(150deg,var(--accent) 0%,var(--accent-deep) 100%);
+  display:grid;place-items:center;font-family:var(--display);font-size:18px;font-weight:700;
+  box-shadow:0 6px 16px -10px rgba(11,110,79,.9);
+}
+.topbar .brand{min-width:0;flex:1 1 auto}
+.topbar .nm{font-weight:700;font-size:14.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .sub{display:none;font-size:11.5px;color:var(--ink-mute);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:520px){.topbar .sub{display:block}}
+
+.status{
+  display:none;align-items:center;gap:7px;font-size:12.5px;font-weight:700;
+  color:var(--accent-deep);background:var(--accent-wash);border:1px solid #CFE6DC;
+  padding:6px 12px;border-radius:999px;white-space:nowrap;
+}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(11,110,79,.14)}
+.status.closed{color:#8A4B12;background:#FDF2E4;border-color:#F2DFC4}
+.status.closed::before{background:#C4761B;box-shadow:0 0 0 3px rgba(196,118,27,.16)}
+.topbar .btn{min-height:40px;padding:0 14px;font-size:14px;border-radius:12px;flex:none}
+.hide-xs{display:none}
+@media(min-width:430px){.hide-xs{display:inline}}
+@media(min-width:760px){.status{display:inline-flex}}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  min-height:50px;padding:0 22px;border-radius:14px;font-weight:700;font-size:15px;
+  border:1px solid transparent;transition:transform .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 12px 26px -16px rgba(11,110,79,.95)}
+.btn-primary:hover{background:var(--accent-deep)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line-strong)}
+.btn-ghost:hover{border-color:#BFB7A4}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-sm{min-height:42px;padding:0 16px;font-size:14px;border-radius:12px}
+
+/* ---------- notice strip ---------- */
+.notice{background:var(--accent-deep);color:#DCEDE5;font-size:13.5px}
+.notice .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:10px 0}
+.notice b{color:#fff;font-weight:700}
+.notice a{color:#B8E6CE;font-weight:700;border-bottom:1px solid rgba(184,230,206,.45);padding-bottom:1px;white-space:nowrap}
+.notice .dot{width:5px;height:5px;border-radius:50%;background:#6FBF97;flex:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#FFFFFF 0%,var(--bg) 100%);border-bottom:1px solid var(--line)}
+.hero::before{
+  content:"";position:absolute;inset:-40% -10% auto auto;width:620px;height:620px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, rgba(11,110,79,.13) 0%, rgba(11,110,79,0) 62%);
+  pointer-events:none;
+}
+.hero .in{position:relative;display:grid;grid-template-columns:1fr;gap:30px;padding:34px 20px 44px}
+h1.hero-title{font-size:clamp(30px,8.4vw,56px);margin-top:14px;line-height:1.24}
+h1.hero-title em{font-style:normal;color:var(--accent);position:relative;white-space:nowrap}
+h1.hero-title em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.13em;background:rgba(11,110,79,.16);border-radius:2px;z-index:-1}
+.hero-sub{margin-top:14px;font-size:clamp(15.5px,4.1vw,18px);color:var(--ink-soft);max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-actions .btn{flex:1 1 100%}
+@media(min-width:520px){.hero-actions .btn{flex:0 0 auto}}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.trust span{
+  display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ink-soft);
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;
+}
+.trust svg{width:14px;height:14px;color:var(--accent);flex:none}
+.quick{
+  background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);
+  align-self:start;
+}
+.quick h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-mute);font-family:var(--font);font-weight:700}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.quick-grid a{
+  display:flex;align-items:center;gap:9px;padding:11px 12px;border-radius:12px;
+  background:var(--bg);border:1px solid var(--line);font-size:13.5px;font-weight:600;line-height:1.35;
+  transition:border-color .16s ease, background .16s ease, transform .16s ease;
+}
+.quick-grid a:hover{border-color:#BFD8CC;background:var(--accent-wash);transform:translateY(-1px)}
+.quick-grid svg{width:16px;height:16px;color:var(--accent);flex:none}
+.quick .more{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:13px;font-weight:700;color:var(--accent-deep)}
+@media(min-width:860px){
+  .hero .in{grid-template-columns:1.15fr .85fr;gap:48px;padding:52px 20px 64px;align-items:start}
+  .quick{padding:24px}
+}
+/* ---------- services ---------- */
+.services{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.svc-tools{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.search{
+  display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line-strong);
+  border-radius:14px;padding:0 14px;height:50px;
+}
+.search svg{width:18px;height:18px;color:var(--ink-mute);flex:none}
+.search input{
+  border:0;background:transparent;outline:0;font-family:var(--font);font-size:15px;color:var(--ink);
+  width:100%;height:100%;padding:0;
+}
+.search input::placeholder{color:#9AA6A0}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{
+  flex:none;border:1px solid var(--line-strong);background:#fff;color:var(--ink-soft);
+  border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;font-family:var(--font);
+  cursor:pointer;transition:all .16s ease;white-space:nowrap;
+}
+.chip:hover{border-color:#BFB7A4;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:24px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:940px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px 18px;
+  display:flex;flex-direction:column;gap:10px;scroll-margin-top:80px;
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#D8D2C3}
+.card-top{display:flex;align-items:center;gap:11px}
+.ico{
+  width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;
+  background:var(--accent-wash);color:var(--accent-deep);border:1px solid #D6E8DF;
+}
+.ico svg{width:19px;height:19px}
+.card h3{font-size:16.5px;line-height:1.4}
+.card .what{font-size:13.8px;color:var(--ink-soft);line-height:1.7}
+.docs{font-size:13.2px;line-height:1.7;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:11px;margin-top:auto}
+.docs .lb{display:block;font-size:10.5px;font-weight:700;color:var(--ink-mute);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.time{
+  display:inline-flex;align-items:center;gap:7px;align-self:flex-start;
+  background:var(--accent-wash);color:var(--accent-deep);border:1px solid #D6E8DF;
+  border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:700;
+}
+.time::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.empty{display:none;padding:26px 0;color:var(--ink-mute);font-size:14.5px}
+.empty.on{display:block}
+.svc-note{margin-top:22px;font-size:13.5px;color:var(--ink-mute);max-width:62ch}
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:1fr;gap:14px;margin-top:32px;counter-reset:s}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;position:relative}
+.step .n{
+  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
+  background:var(--accent-deep);color:#fff;font-weight:700;font-size:14px;margin-bottom:12px;
+}
+.step h3{font-size:16px}
+.step p{margin-top:7px;font-size:14px;color:var(--ink-soft);line-height:1.75}
+
+/* ---------- documents ---------- */
+.docs-sec{background:var(--accent-wash);border-top:1px solid #DCEBE3;border-bottom:1px solid #DCEBE3}
+.checklist{margin:28px 0 0;padding:6px 20px;list-style:none;background:#fff;border:1px solid #DCEBE3;border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.checklist li{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.7}
+.checklist li:last-child{border-bottom:0}
+.checklist li b{font-weight:700}
+.checklist li span.sm{display:block;color:var(--ink-mute);font-size:13px}
+.tick{
+  width:24px;height:24px;border-radius:50%;flex:none;margin-top:3px;font-size:11.5px;font-weight:800;
+  background:var(--accent-wash);color:var(--accent-deep);display:grid;place-items:center;border:1px solid #CFE6DC;
+}
+
+/* ---------- panels ---------- */
+.split{display:grid;grid-template-columns:1fr;gap:16px;margin-top:32px}
+@media(min-width:840px){.split{grid-template-columns:1fr 1fr}}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
+.panel h3{font-size:17px;display:flex;align-items:center;gap:9px}
+.panel h3 svg{width:18px;height:18px;color:var(--accent)}
+.hours{list-style:none;margin:14px 0 0;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px;color:var(--ink-soft)}
+.hours li:last-child{border-bottom:0}
+.hours .t{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.hours .today{color:var(--accent-deep);font-weight:700}
+.addr{margin-top:14px;font-size:15px;line-height:1.8;color:var(--ink-soft)}
+.addr b{color:var(--ink);display:block;font-size:15.5px;margin-bottom:2px}
+.panel .btn{margin-top:18px;width:100%}
+.mapline{
+  margin-top:18px;height:150px;border-radius:14px;border:1px solid var(--line);overflow:hidden;
+  display:grid;place-items:center;position:relative;
+  background:
+    linear-gradient(90deg,transparent 49%,#EDE8DC 49%,#EDE8DC 51%,transparent 51%),
+    linear-gradient(0deg,transparent 49%,#EDE8DC 49%,#EDE8DC 51%,transparent 51%),
+    repeating-linear-gradient(135deg,#F8F6F0 0 16px,#F4F1E9 16px 32px);
+  background-size:70px 70px,70px 70px,auto;
+}
+.pin{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line-strong);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:600;box-shadow:0 12px 26px -18px rgba(19,26,23,.8)}
+.pin::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(11,110,79,.14)}
+
+/* ---------- faq ---------- */
+.faq{background:#fff;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:2px 0}
+.faq details:first-of-type{margin-top:24px;border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:19px 36px 19px 0;position:relative;font-weight:600;font-size:15.5px;line-height:1.65}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"";position:absolute;right:8px;top:26px;width:9px;height:9px;
+  border-right:2px solid var(--ink-mute);border-bottom:2px solid var(--ink-mute);
+  transform:rotate(45deg);transition:transform .2s ease;
+}
+.faq details[open] summary::after{transform:rotate(-135deg);top:31px}
+.faq .ans{padding:0 0 20px;color:var(--ink-soft);font-size:14.5px;line-height:1.85;max-width:66ch}
+
+/* ---------- cta ---------- */
+.cta{padding:0 0 56px}
+.cta .box{
+  background:linear-gradient(135deg,var(--accent-deep) 0%,#0A5C42 55%,#0B6E4F 100%);
+  border-radius:24px;padding:32px 24px;color:#EAF6F0;position:relative;overflow:hidden;
+}
+.cta .box::after{
+  content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 70%);
+}
+.cta h2{font-size:clamp(21px,5vw,28px);color:#fff;max-width:22em}
+.cta p{margin-top:10px;font-size:14.5px;color:#C6E2D6;max-width:34em}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;position:relative;z-index:1}
+.cta .btn-primary{background:#fff;color:var(--accent-deep);box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+.cta .btn-primary:hover{background:#F2FBF6}
+.cta .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.32);color:#fff}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.16)}
+@media(min-width:760px){.cta .box{padding:44px 40px}}
+
+/* ---------- sticky + footer ---------- */
+.sticky{
+  position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(251,250,246,.95);border-top:1px solid var(--line);
+  backdrop-filter:saturate(150%) blur(14px);
+}
+.sticky .in{display:flex;gap:10px;max-width:1100px;margin:0 auto}
+.sticky .btn{flex:1;min-height:52px}
+@media(min-width:900px){
+  .sticky{background:transparent;border-top:0;backdrop-filter:none;padding-bottom:18px}
+  .sticky .in{justify-content:flex-end}
+  .sticky .btn{flex:0 0 auto;min-width:190px;box-shadow:0 16px 34px -18px rgba(19,26,23,.6)}
+  .sticky .btn-ghost{background:#fff}
+}
+footer{background:#0F1A15;color:#C6D3CC;padding:36px 0 calc(106px + env(safe-area-inset-bottom));font-size:13.5px;line-height:1.85}
+footer .nm{color:#fff;font-weight:700;font-size:15.5px}
+footer a{color:#C6D3CC}
+footer .demo{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);color:#8FA398;font-size:12.5px}
+.toast{
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+  background:#131A17;color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:600;
+  opacity:0;pointer-events:none;transition:opacity .2s ease, transform .2s ease;z-index:60;max-width:88vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:1;transform:none}
+html.anim .reveal{opacity:0;transform:translateY(18px)}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+  html.anim .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-card" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><circle cx="8" cy="11" r="2.2"/><path d="M4.8 16.4c.7-1.4 1.9-2.1 3.2-2.1s2.5.7 3.2 2.1M14.5 10h4.2M14.5 13.4h4.2"/></g>
+    <g id="i-shield" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 4.8 6v5.2c0 4.3 3 7.6 7.2 9.6 4.2-2 7.2-5.3 7.2-9.6V6L12 3.2Z"/><path d="M8.8 11.8l2.3 2.3 4-4.2"/></g>
+    <g id="i-bolt" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 2.8 5.5 13.4h5.1l-.8 7.8 7.7-10.6h-5.1l.8-7.8Z"/></g>
+    <g id="i-wallet" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="6" width="18.4" height="13" rx="3"/><path d="M2.8 10.4h18.4M16.6 14.6h1.9"/></g>
+    <g id="i-doc" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.8h7.2L18.6 8v13.2H6V2.8Z"/><path d="M13 2.8V8h5.6M9 12.4h6M9 16h4.4"/></g>
+    <g id="i-printer" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3.4h10V8"/><rect x="3.4" y="8" width="17.2" height="7.6" rx="2"/><path d="M7 13.4h10v7.2H7z"/></g>
+    <g id="i-bus" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3.6" width="16" height="13" rx="3"/><path d="M4 10.6h16M7.5 16.6v3.2M16.5 16.6v3.2M8.4 13.4h.1M15.5 13.4h.1"/></g>
+    <g id="i-brief" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="7" width="18.4" height="12.6" rx="2.6"/><path d="M8.6 7V4.6h6.8V7M2.8 12.6h18.4"/></g>
+    <g id="i-pin" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></g>
+    <g id="i-clock" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l3 1.8"/></g>
+    <g id="i-wa" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.5 12.4c-.3.7-1.4 1.3-1.9 1.3-.5.1-1 .2-3.4-.8-2.9-1.2-4.8-4.1-4.9-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .5 0 .7.5.2.6.9 2.1.9 2.2 0 .1.1.3 0 .5-.1.2-.1.3-.3.5-.2.2-.4.5-.5.6-.1.2-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.2.4-.2.7-.1.3.1 1.7.8 2 .9.3.1.5.1.6.3 0 .1 0 .6-.2 1.3Z"/></g>
+    <g id="i-phone" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h2l1.5 3.5-1.8 1.3a12 12 0 0 0 6.5 6.5l1.3-1.8 3.5 1.5v2c0 1.1-.9 2-2 2A15.5 15.5 0 0 1 4.5 5.5c0-1.1.9-2 2-2Z"/></g>
+    <g id="i-search" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.6"/><path d="M15.8 15.8 20.4 20.4"/></g>
+    <g id="i-check" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l4.6 4.6L19.5 6.8"/></g>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap in">
+    <div class="mark" aria-hidden="true">म</div>
+    <div class="brand">
+      <div class="nm" data-cfg="nameLatin">Monu E Mitra</div>
+      <div class="sub" data-cfg="branding">Vakrangee Kendra · e-Mitra / CSC Center</div>
+    </div>
+    <span class="status" id="openStatus">खुला है</span>
+    <a class="btn btn-ghost btn-sm" id="callTop" href="#" rel="noopener"><svg><use href="#i-phone"/></svg><span class="hide-xs">कॉल</span></a>
+    <a class="btn btn-primary btn-sm" id="waTop" href="#" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+  </div>
+</header>
+
+<div class="notice">
+  <div class="wrap in">
+    <span class="dot" aria-hidden="true"></span>
+    <span><b>समय:</b> सोमवार – शनिवार, <span data-cfg="timings">सुबह 9:00 — शाम 7:00</span> · रविवार बंद</span>
+    <a href="#services">दस्तावेज़ सूची देखें →</a>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="wrap in">
+    <div>
+      <span class="eyebrow">मन्नीवाली · श्रीगंगानगर</span>
+      <h1 class="hero-title display" data-cfg="centreName">मोनू ई-मित्र</h1>
+      <p class="hero-sub"><b data-cfg="tagline">सभी सरकारी सेवाएँ, एक ही जगह।</b><br>
+        जन आधार से लेकर बिजली बिल, पेंशन, पैसे निकालने और ऑनलाइन फॉर्म तक — कागज़ लेकर आइए, बाकी काम हम कर देंगे। किस सेवा में क्या लगेगा, नीचे साफ़ लिखा है।</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" id="waHero" href="#" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp पर पूछें</a>
+        <a class="btn btn-ghost" id="callHero" href="#" rel="noopener"><svg><use href="#i-phone"/></svg><span data-cfg="landlineDisplay">01503-299263</span></a>
+      </div>
+
+      <div class="trust">
+        <span><svg><use href="#i-clock"/></svg><span data-cfg="timings">सुबह 9:00 — शाम 7:00</span></span>
+        <span><svg><use href="#i-pin"/></svg><span data-cfg="address">मन्नीवाली, ज़िला श्रीगंगानगर, राजस्थान</span></span>
+        <span><svg><use href="#i-doc"/></svg>दस्तावेज़ की पूरी सूची</span>
+      </div>
+    </div>
+
+    <aside class="quick">
+      <h2>सबसे ज़्यादा पूछे जाने वाले काम</h2>
+      <div class="quick-grid">
+        <a href="#svc-jan-aadhaar"><svg><use href="#i-card"/></svg>जन आधार</a>
+        <a href="#svc-ayushman"><svg><use href="#i-shield"/></svg>आयुष्मान कार्ड</a>
+        <a href="#svc-bill"><svg><use href="#i-bolt"/></svg>बिजली बिल</a>
+        <a href="#svc-aeps"><svg><use href="#i-wallet"/></svg>पैसे निकालना</a>
+        <a href="#svc-pension"><svg><use href="#i-brief"/></svg>पेंशन</a>
+        <a href="#svc-forms"><svg><use href="#i-doc"/></svg>फॉर्म भरना</a>
+      </div>
+      <a class="more" href="#services">सभी 15 सेवाएँ देखें →</a>
+    </aside>
+  </div>
+</section>
+
+<section class="section services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">सेवाएँ</span>
+      <h2 class="display">कौन-कौन से काम होते हैं</h2>
+      <p>हर कार्ड में लिखा है — काम क्या है, कौन से दस्तावेज़ लगेंगे, और काउंटर पर कितनी देर लगेगी। ढूँढ़ने के लिए नीचे सर्च करें या श्रेणी चुनें।</p>
+    </div>
+
+    <div class="svc-tools">
+      <label class="search">
+        <svg><use href="#i-search"/></svg>
+        <input type="search" id="svcSearch" placeholder="सेवा खोजें — जन आधार, बिल, पेंशन…" aria-label="सेवा खोजें">
+      </label>
+      <div class="filters" role="group" aria-label="श्रेणी">
+        <button class="chip" data-f="all" aria-pressed="true">सभी</button>
+        <button class="chip" data-f="id" aria-pressed="false">कार्ड और आईडी</button>
+        <button class="chip" data-f="bill" aria-pressed="false">बिल और रिचार्ज</button>
+        <button class="chip" data-f="money" aria-pressed="false">पैसे और बीमा</button>
+        <button class="chip" data-f="form" aria-pressed="false">फॉर्म और टिकट</button>
+        <button class="chip" data-f="print" aria-pressed="false">प्रिंट और स्कैन</button>
+      </div>
+    </div>
+
+    <div class="grid" id="svcGrid">
+      <article class="card" id="svc-jan-aadhaar" data-cat="id" data-k="jan aadhaar जन आधार कार्ड">
+        <div class="card-top"><span class="ico"><svg><use href="#i-card"/></svg></span><h3>जन आधार कार्ड</h3></div>
+        <p class="what">नया कार्ड बनवाना, नाम-पता सुधार, सदस्य जोड़ना या कार्ड की नई कॉपी।</p>
+        <p class="docs"><span class="lb">दस्तावेज़</span>आधार कार्ड, परिवार के सदस्यों के आधार, निवास का प्रमाण, मोबाइल नंबर</p>
+        <span class="time">लगभग 15–20 मिनट</span>
+      </article>
+
+      <article class="card" id="svc-ayushman" data-cat="id" data-k="ayushman आयुष्मान pmjay">
+        <div class="card-top"><span class="ico"><svg><use href="#i-shield"/></svg></span><h3>आयुष्मान कार्ड</h3></div>
+        <p class="what">PM-JAY का कार्ड बनवाना और उसमें सुधार करवाना।</p>
+        <p class="docs"><span class="lb">दस्तावेज़</span>राशन कार्ड या जन आधार, आधार कार्ड, मोबाइल नंबर</p>
+        <span class="time">लगभग 10–15 मिनट</span>
+      </article>
+
+      <article class="card" id="svc-bill" data-cat="bill" data-k="bill बिजली पानी बिल jvvnl">
+        <div class="card-top"><span class="ico"><svg><use href="#i-bolt"/></svg></span><h3>बिजली और पानी का बिल</h3></div>
+        <p class="what">बिल जमा करना, पुरानी रसीद निकालना, नया कनेक्शन की अर्जी।</p>
+        <p class="docs"><span class="lb">दस्तावेज़</span>उपभोक्ता संख्या (K नंबर) या पुरानी रसीद, मोबाइल नंबर</p>
+        <span class="time">लगभग 5 मिनट</span>
+      </article>
+
+      <article class="card" id="svc-pension" data-cat="form" data-k="pension पेंशन सामाजिक सुरक्षा">
+        <div class="card-top"><span class="ico"><svg><use href="#i-brief"/></svg></span><h3>पेंशन — आवेदन और स्थिति</h3></div>
+        <p class="what">वृद्धावस्था, विधवा और दिव्यांग पेंशन का फॉर्म, साथ में स्थिति की जानकारी।</p>
+        <p class="docs"><span class="lb">दस्तावेज़</span>जन आधार, आधार, बैंक पासबुक की कॉपी, पासपोर्ट साइज़ फोटो</p>
+        <span class="time">लगभग 20–30 मिनट</span>
+      </article>
+
+      <article class="card" id="svc-pan" data-cat="id" data-k="pan कार्ड">
+        <div class="card-top"><span class="ico"><svg><use href="#i-card"/></svg></span><h3>PAN कार्ड</h3></div>
+        <p class="what">नया PAN, सुधार और e-PAN की कॉपी।</p>
+        <p class="docs"><span class="lb">दस्तावेज़</span>आधार कार्ड, फोटो, मोबाइल नंबर, हस्ताक्षर</p>
+        <span class="time">लगभग 15 मिनट</span>
+      </article>
+
+      <article class="card" id="svc-aadhaar-update" data-cat="id" data-k="aadhaar आधार अपडेट सुधार">
+        <div class="card-top"><span class="ico"><svg><use href="#i-card"/></svg></span><h3>आधार अपडेट</h3></div>
+        <p class="what">मोबाइल नंबर, पता, नाम और जन्मतिथि में सुधार की अर्जी।</p>
+        <p class="docs"><span class="lb">दस्तावेज़</span>आधार कार्ड, पते का प्रमाण, मोबाइल नंबर</p>
+        <span class="time">लगभग 15 मिनट</span>
+      </article>
+
+      <article class="card" id="svc-eshram" data-cat="form" data-k="eshram ई श्रम कार्ड">
+        <div class="card-top"><span class="ico"><svg><use href="#i-brief"/></svg></span><h3>e-Shram कार्ड</h3></div>
+        <p class="what">असंगठित कामगारों का e-Shram रजिस्ट्रेशन और कार्ड डाउनलोड।</p>
+        <p class="docs"><span class="lb">दस्तावेज़</span>आधार कार्ड, बैंक खाता संख्या, मोबाइल नंबर</p>
+        <span class="time">लगभग 10 मिनट</span>
+      </article>
+
+      <article class="card" id="svc-aeps" data-cat="money" data-k="aeps पैसे निकालना जमा बैलेंस">
+        <div class="card-top"><span class="ico"><svg><use href="#i-wallet"/></svg></span><h3>AEPS — पैसे निकालना / जमा करना</h3></div>
+        <p class="what">आधार से बैंक खाते से पैसे निकालना, जमा करना और बैलेंस देखना।</p>
+        <p class="docs"><span class="lb">दस्तावेज़</span>आधार कार्ड (बैंक खाते से जुड़ा होना चाहिए), पैसे या खाता संख्या</p>
+        <span class="time">लगभग 5 मिनट</span>
+      </article>
+
+      <article class="card" id="svc-dmt" data-cat="money" data-k="money transfer मनी ट्रांसफर dmt">
+        <div class="card-top"><span class="ico"><svg><use href="#i-wallet"/></svg></span><h3>मनी ट्रांसफर</h3></div>
+        <p class="what">किसी भी बैंक खाते में पैसे भेजना (DMT)।</p>
+        <p class="docs"><span class="lb">दस्तावेज़</span>आधार या खाताधारक का नाम और खाता संख्या, IFSC, मोबाइल नंबर</p>
+        <span class="time">लगभग 5 मिनट</span>
+      </article>
+
+      <article class="card" id="svc-recharge" data-cat="bill" data-k="recharge रिचार्ज मोबाइल dth">
+        <div class="card-top"><span class="ico"><svg><use href="#i-phone"/></svg></span><h3>मोबाइल रिचार्ज</h3></div>
+        <p class="what">सभी कंपनियों का प्रीपेड रिचार्ज और DTH रिचार्ज।</p>
+        <p class="docs"><span class="lb">दस्तावेज़</span>मोबाइल नंबर और पैसे</p>
+        <span class="time">लगभग 2 मिनट</span>
+      </article>
+
+      <article class="card" id="svc-ticket" data-cat="form" data-k="ticket रेलवे बस टिकट train bus">
+        <div class="card-top"><span class="ico"><svg><use href="#i-bus"/></svg></span><h3>रेलवे और बस टिकट</h3></div>
+        <p class="what">ट्रेन का आरक्षण, बस टिकट और पुरानी बुकिंग की स्थिति।</p>
+        <p class="docs"><span class="lb">दस्तावेज़</span>यात्री का नाम, उम्र, आधार नंबर, यात्रा की तारीख़</p>
+        <span class="time">लगभग 10–15 मिनट</span>
+      </article>
+
+      <article class="card" id="svc-insurance" data-cat="money" data-k="insurance बीमा pmjjby pmsby">
+        <div class="card-top"><span class="ico"><svg><use href="#i-shield"/></svg></span><h3>बीमा (Insurance)</h3></div>
+        <p class="what">PMJJBY, PMSBY जैसी सरकारी बीमा योजनाओं का फॉर्म और जानकारी।</p>
+        <p class="docs"><span class="lb">दस्तावेज़</span>आधार कार्ड, बैंक पासबुक, नामांकित व्यक्ति की जानकारी</p>
+        <span class="time">लगभग 10 मिनट</span>
+      </article>
+
+      <article class="card" id="svc-forms" data-cat="form" data-k="form फॉर्म भर्ती परीक्षा योजना">
+        <div class="card-top"><span class="ico"><svg><use href="#i-doc"/></svg></span><h3>फॉर्म भरना</h3></div>
+        <p class="what">भर्ती, परीक्षा, छात्रवृत्ति और सरकारी योजनाओं के ऑनलाइन फॉर्म।</p>
+        <p class="docs"><span class="lb">दस्तावेज़</span>आधार, फोटो, हस्ताक्षर, शैक्षणिक दस्तावेज़, मोबाइल नंबर</p>
+        <span class="time">लगभग 15–25 मिनट</span>
+      </article>
+
+      <article class="card" id="svc-ration" data-cat="id" data-k="ration राशन कार्ड">
+        <div class="card-top"><span class="ico"><svg><use href="#i-card"/></svg></span><h3>राशन कार्ड</h3></div>
+        <p class="what">नया राशन कार्ड, सदस्य जोड़ना-हटाना और कार्ड की कॉपी।</p>
+        <p class="docs"><span class="lb">दस्तावेज़</span>जन आधार, सदस्यों के आधार, पुराना राशन कार्ड (अगर है)</p>
+        <span class="time">लगभग 20–30 मिनट</span>
+      </article>
+
+      <article class="card" id="svc-print" data-cat="print" data-k="print scan प्रिंट स्कैन फोटोकॉपी photocopy">
+        <div class="card-top"><span class="ico"><svg><use href="#i-printer"/></svg></span><h3>प्रिंट, स्कैन और फोटोकॉपी</h3></div>
+        <p class="what">दस्तावेज़ की कॉपी, स्कैन, फोटो प्रिंट और ऑनलाइन फॉर्म की प्रिंट।</p>
+        <p class="docs"><span class="lb">दस्तावेज़</span>फाइल — मोबाइल, पेन ड्राइव या कागज़ की कॉपी</p>
+        <span class="time">लगभग 2–5 मिनट</span>
+      </article>
+    </div>
+
+    <p class="empty" id="svcEmpty">इस नाम से कोई सेवा नहीं मिली। WhatsApp पर पूछ लें, हम बता देंगे कहाँ होगा।</p>
+    <p class="svc-note">दस्तावेज़ों की सूची सरकारी नियमों के हिसाब से बदल सकती है। काम शुरू करने से पहले एक बार फोन पर पूछ लें, ताकि कागज़ अधूरे न रहें।</p>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">काम कैसे होता है</span>
+      <h2 class="display">तीन कदम, और काम हो गया</h2>
+      <p>केंद्र पर भीड़ से बचने का सबसे आसान तरीका — पहले फोन या WhatsApp पर बता दें, फिर कागज़ लेकर आएँ।</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>कागज़ तैयार करें</h3><p>ऊपर दी सूची में देख लें कि आपके काम के लिए क्या चाहिए। पक्का न हो तो WhatsApp पर एक मैसेज कर दें — हम पूरी सूची बता देंगे।</p></div>
+      <div class="step"><div class="n">2</div><h3>केंद्र पर आएँ</h3><p>कागज़ और मोबाइल साथ लाएँ, क्योंकि OTP उसी नंबर पर आता है। काम शुरू करने से पहले रकम बता दी जाती है।</p></div>
+      <div class="step"><div class="n">3</div><h3>रसीद ले जाएँ</h3><p>फॉर्म जमा होते ही रसीद या पर्ची मिलती है। कुछ कामों की कॉपी WhatsApp पर भी भेज दी जाती है, ताकि कागज़ संभालने की चिंता न रहे।</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section docs-sec" id="documents">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">क्या लेकर आना है</span>
+      <h2 class="display">कागज़ पहले से तैयार रखें</h2>
+      <p>ज़्यादातर काम इन्हीं कागज़ों से हो जाते हैं। साफ़ फोटोकॉपी लेकर आएँ, काम एक ही बार में हो जाएगा।</p>
+    </div>
+    <ul class="checklist">
+      <li><span class="tick">1</span><div><b>आधार कार्ड</b> — मूल कार्ड साथ लाएँ।<span class="sm">ज़्यादातर कामों में आधार सबसे पहले लगता है।</span></div></li>
+      <li><span class="tick">2</span><div><b>जन आधार कार्ड</b> — परिवार के सभी सदस्यों का।<span class="sm">राशन, पेंशन, छात्रवृत्ति और योजनाओं में ज़रूरी।</span></div></li>
+      <li><span class="tick">3</span><div><b>बैंक पासबुक की कॉपी</b> — खाता संख्या और IFSC साफ़ दिखे।<span class="sm">पेंशन, बीमा और पैसे भेजने के लिए।</span></div></li>
+      <li><span class="tick">4</span><div><b>मोबाइल नंबर</b> — जो आधार से जुड़ा है।<span class="sm">OTP इसी नंबर पर आता है, इसलिए फोन साथ रखें।</span></div></li>
+      <li><span class="tick">5</span><div><b>पासपोर्ट साइज़ फोटो</b> — 2 से 3 कॉपी।<span class="sm">फॉर्म, पेंशन और बीमा में लगती है।</span></div></li>
+      <li><span class="tick">6</span><div><b>पुरानी रसीद या कार्ड</b> — बिजली बिल, राशन कार्ड, पुराना PAN।<span class="sm">सुधार के काम में पुराना कागज़ देखना पड़ता है।</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="visit">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">समय और पता</span>
+      <h2 class="display">कब आएँ और कहाँ आएँ</h2>
+      <p>भीड़ से बचना हो तो सुबह 9 से 11 बजे के बीच आ जाएँ। बड़े काम (जन आधार, पेंशन) के लिए फोन करके समय ले लें।</p>
+    </div>
+    <div class="split">
+      <div class="panel">
+        <h3><svg><use href="#i-clock"/></svg>केंद्र का समय</h3>
+        <ul class="hours" id="hoursList">
+          <li data-day="1 2 3 4 5 6"><span>सोमवार — शनिवार</span><span class="t" data-cfg="timings">सुबह 9:00 — शाम 7:00</span></li>
+          <li data-day="0"><span>रविवार</span><span class="t">बंद</span></li>
+          <li><span>सरकारी छुट्टी</span><span class="t">बंद</span></li>
+        </ul>
+        <p style="margin-top:16px;font-size:13.5px;color:var(--ink-mute)">कभी-कभी सर्वर या नेटवर्क की वजह से काम नहीं हो पाता। आने से पहले एक कॉल कर लें — समय बचेगा।</p>
+        <a class="btn btn-ghost" id="callPanel" href="#" rel="noopener"><svg><use href="#i-phone"/></svg>कॉल करें</a>
+      </div>
+      <div class="panel">
+        <h3><svg><use href="#i-pin"/></svg>पता</h3>
+        <p class="addr"><b data-cfg="nameLatin">Monu E Mitra</b><span data-cfg="address">मन्नीवाली, ज़िला श्रीगंगानगर, राजस्थान</span></p>
+        <div class="mapline"><span class="pin">मन्नीवाली, श्रीगंगानगर</span></div>
+        <a class="btn btn-ghost" id="mapBtn" href="#" rel="noopener" target="_blank"><svg><use href="#i-pin"/></svg>Google Maps पर रास्ता देखें</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section faq" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">सवाल-जवाब</span>
+      <h2 class="display">जो लोग अक्सर पूछते हैं</h2>
+    </div>
+    <details>
+      <summary>बिजली बिल जमा करने पर रसीद मिलेगी?</summary>
+      <div class="ans">हाँ। भुगतान होते ही रसीद मिलती है और उसकी कॉपी WhatsApp पर भी भेज दी जाती है। रसीद संभाल कर रखें, उसी से विवाद में काम चलता है।</div>
+    </details>
+    <details>
+      <summary>क्या आधार अपडेट यहीं हो जाता है?</summary>
+      <div class="ans">आधार में मोबाइल नंबर, पता, नाम और जन्मतिथि की अर्जी यहाँ लग जाती है। अर्जी के बाद कितने दिन में अपडेट होगा, यह आधार की तरफ से तय होता है — आम तौर पर कुछ दिन लगते हैं। स्थिति हम बता देंगे।</div>
+    </details>
+    <details>
+      <summary>पेंशन आई या नहीं, कैसे पता चलेगा?</summary>
+      <div class="ans">आधार नंबर या पेंशन की रसीद लेकर आएँ। हम स्थिति देख कर बता देंगे — पैसा कब भेजा गया और किस खाते में आया।</div>
+    </details>
+    <details>
+      <summary>एक दस्तावेज़ कम है, तो काम रुक जाएगा?</summary>
+      <div class="ans">कुछ काम कम कागज़ों में भी हो जाते हैं, कुछ में नहीं। पहले फोन पर बता दें कि कौन सा कागज़ है — ताकि आप बेकार चक्कर न लगाएँ।</div>
+    </details>
+    <details>
+      <summary>पैसे कैसे दें — नकद या ऑनलाइन?</summary>
+      <div class="ans">नकद और ऑनलाइन दोनों चलते हैं। काम शुरू करने से पहले ही रकम बता दी जाती है, बाद में कोई अलग चार्ज नहीं।</div>
+    </details>
+    <details>
+      <summary>गाँव से बाहर हूँ, काम फोन से हो सकता है?</summary>
+      <div class="ans">कुछ काम फोन पर बता कर शुरू करवाए जा सकते हैं — फॉर्म भरना, बिल जमा करना, स्थिति देखना। जहाँ मूल कागज़ या आधार की ज़रूरत हो, वहाँ आना पड़ेगा।</div>
+    </details>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="box">
+      <h2 class="display">समझ नहीं आ रहा — कौन सा कागज़ चाहिए?</h2>
+      <p>WhatsApp पर अपना सवाल लिख दें। काम का नाम और ज़रूरत बता दें, हम पूरी सूची और समय बता देंगे — आने से पहले।</p>
+      <div class="row">
+        <a class="btn btn-primary" id="waCta" href="#" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp पर लिखें</a>
+        <a class="btn btn-ghost" id="callCta" href="#" rel="noopener"><svg><use href="#i-phone"/></svg><span data-cfg="phoneDisplay">+91 96609 69596</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="nm" data-cfg="nameLatin">Monu E Mitra</div>
+    <div data-cfg="branding">Vakrangee Kendra · e-Mitra / CSC Center</div>
+    <div style="margin-top:8px"><span data-cfg="address">मन्नीवाली, ज़िला श्रीगंगानगर, राजस्थान</span> · <span data-cfg="phoneDisplay">+91 96609 69596</span></div>
+    <div class="demo">Demo site — DigiWorku. नमूने के तौर पर बनाई गई है; सेवाएँ, समय और पता केंद्र की जानकारी के हिसाब से बदले जा सकते हैं।</div>
+  </div>
+</footer>
+
+<div class="sticky">
+  <div class="in">
+    <a class="btn btn-primary" id="waSticky" href="#" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+    <a class="btn btn-ghost" id="callSticky" href="#" rel="noopener"><svg><use href="#i-phone"/></svg>कॉल करें</a>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var C = window.SITE_CONFIG || {};
+  function txt(k,v){ if(!v) return; document.querySelectorAll('[data-cfg="'+k+'"]').forEach(function(el){ el.textContent = v; }); }
+  ['nameLatin','centreName','branding','tagline','address','timings','phoneDisplay','landlineDisplay'].forEach(function(k){ txt(k,C[k]); });
+
+  var wa  = C.phoneDigits ? 'https://wa.me/91'+String(C.phoneDigits).replace(/\D/g,'').slice(-10)+'?text='+encodeURIComponent(C.waText||'नमस्ते!') : '';
+  var tel = C.landlineDigits ? 'tel:+'+C.landlineDigits : (C.phoneDigits ? 'tel:+91'+C.phoneDigits : '');
+  var map = 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.mapQuery || C.address || '');
+
+  var toast = document.getElementById('toast'), tt;
+  function say(m){ if(!toast) return; toast.textContent=m; toast.classList.add('on'); clearTimeout(tt); tt=setTimeout(function(){toast.classList.remove('on');},2600); }
+
+  ['waHero','waTop','waSticky','waCta'].forEach(function(id){
+    var a=document.getElementById(id); if(!a) return;
+    if(wa){ a.href=wa; a.target='_blank'; }
+    else a.addEventListener('click',function(e){ e.preventDefault(); say('WhatsApp नंबर जल्द जुड़ेगा।'); });
+  });
+  ['callHero','callTop','callPanel','callSticky','callCta'].forEach(function(id){
+    var a=document.getElementById(id); if(!a) return;
+    if(tel) a.href=tel;
+    else a.addEventListener('click',function(e){ e.preventDefault(); say('फोन नंबर जल्द जुड़ेगा।'); });
+  });
+  var m=document.getElementById('mapBtn'); if(m) m.href=map;
+
+  // open / closed status
+  function mins(hhmm){ var p=String(hhmm||'').split(':'); return (+p[0]||0)*60+(+p[1]||0); }
+  var openM = mins(C.openTime||'09:00'), closeM = mins(C.closeTime||'19:00');
+  function fmt(mins){ var h=Math.floor(mins/60), m2=mins%60; var ap=h<12?'सुबह':(h<16?'दोपहर':'शाम'); var hh=h%12; if(hh===0)hh=12; return ap+' '+(hh)+':'+(m2<10?'0':'')+m2; }
+  var now = new Date(), day = now.getDay(), cur = now.getHours()*60+now.getMinutes();
+  var closed = (C.closedDays||[0]).indexOf(day) > -1;
+  var isOpen = !closed && cur >= openM && cur < closeM;
+  var st = document.getElementById('openStatus');
+  if(st){
+    if(isOpen){ st.textContent = 'अभी खुला है · ' + fmt(closeM) + ' तक'; }
+    else { st.classList.add('closed'); st.textContent = closed ? 'आज बंद है' : (cur < openM ? 'अभी बंद · ' + fmt(openM) + ' से खुलेगा' : 'अभी बंद है'); }
+  }
+  var hl = document.querySelector('#hoursList li[data-day="'+day+'"]');
+  if(hl && isOpen) hl.classList.add('today');
+
+  // search + filters
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#svcGrid .card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var input = document.getElementById('svcSearch');
+  var empty = document.getElementById('svcEmpty');
+  var active = 'all';
+  function apply(){
+    var q = (input && input.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(c){
+      var okCat = active === 'all' || c.dataset.cat === active;
+      var hay = (c.textContent + ' ' + (c.dataset.k||'')).toLowerCase();
+      var okQ = !q || hay.indexOf(q) > -1;
+      var show = okCat && okQ;
+      c.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    if(empty) empty.classList.toggle('on', shown === 0);
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      active = ch.dataset.f;
+      chips.forEach(function(c2){ c2.setAttribute('aria-pressed', c2 === ch ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  if(input) input.addEventListener('input', apply);
+
+  // light scroll reveals
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce && 'IntersectionObserver' in window){
+    document.documentElement.classList.add('anim');
+    var items = document.querySelectorAll('.section-head, .card, .step, .checklist li, .panel, .faq details, .cta .box');
+    items.forEach(function(el){ el.classList.add('reveal'); });
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(!e.isIntersecting) return;
+        e.target.style.transition = 'opacity .55s ease, transform .55s cubic-bezier(.2,.7,.3,1)';
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'none';
+        io.unobserve(e.target);
+      });
+    }, {rootMargin:'0px 0px -6% 0px', threshold:.06});
+    items.forEach(function(el){ io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
