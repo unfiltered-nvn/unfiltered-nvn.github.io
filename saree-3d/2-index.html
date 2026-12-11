@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rangmahal Sarees — handloom sarees, Jaipur</title>
+<meta name="description" content="Rangmahal Sarees, Jaipur. Banarasi, Kanjivaram, Chanderi and handloom sarees, chosen one at a time. Visit the store or message us on WhatsApp.">
+<meta name="theme-color" content="#25060f">
+<meta property="og:title" content="Rangmahal Sarees — woven in gold, worn like a memory">
+<meta property="og:description" content="Handloom sarees from Jaipur: Banarasi, Kanjivaram, Chanderi, organza and more.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --wine:#3d0d1e;
+  --wine-deep:#25060f;
+  --wine-soft:#4d1428;
+  --gold:#d9b26a;
+  --gold-bright:#f2dba6;
+  --cream:#f8f0e4;
+  --muted:#c9b3a5;
+  --line:rgba(217,178,106,.22);
+  --max:1180px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  margin:0;background:var(--wine-deep);color:var(--cream);
+  font-family:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-weight:300;font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--gold);color:#2a0a12}
+
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:400}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);
+  font-weight:400;
+}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--gold);opacity:.6}
+.h2{
+  font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;
+  font-size:clamp(2.1rem,6.4vw,3.9rem);line-height:1.04;letter-spacing:-.01em;margin:0;
+}
+.h2 em{font-style:italic;color:var(--gold-bright)}
+.lead{color:var(--muted);font-size:clamp(.95rem,2.6vw,1.05rem);max-width:50ch;margin:18px 0 0}
+
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:15px 28px;border-radius:2px;font-size:.9rem;font-weight:400;
+  letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;
+  transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease);
+  will-change:transform;
+}
+.btn svg{width:15px;height:15px;flex:none}
+.btn-gold{background:linear-gradient(135deg,#e7c886,#c99f52);color:#2b0812;box-shadow:0 14px 44px -18px rgba(217,178,106,.75)}
+.btn-gold:hover{background:linear-gradient(135deg,#f4dfa8,#d9b26a);box-shadow:0 18px 54px -18px rgba(217,178,106,.9)}
+.btn-line{border:1px solid var(--line);color:var(--cream)}
+.btn-line:hover{border-color:var(--gold);color:var(--gold-bright)}
+
+.grain{
+  position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.progress{position:fixed;top:0;left:0;right:0;height:1px;z-index:70;pointer-events:none}
+.progress i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:0 50%;
+  background:linear-gradient(90deg,rgba(217,178,106,.2),var(--gold),var(--gold-bright))}
+.cursor,.cursor-ring{position:fixed;top:0;left:0;z-index:65;pointer-events:none;border-radius:50%;opacity:0}
+.cursor{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:var(--gold)}
+.cursor-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(217,178,106,.55);
+  transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s var(--ease)}
+body.cursor-on .cursor,body.cursor-on .cursor-ring{opacity:1}
+body.cursor-grow .cursor-ring{width:62px;height:62px;margin:-31px 0 0 -31px;background:rgba(217,178,106,.1)}
+@media (hover:none),(pointer:coarse){.cursor,.cursor-ring{display:none}}
+
+/* nav */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 22px;border-bottom:1px solid transparent;
+  transition:background .45s var(--ease),padding .45s var(--ease),border-color .45s var(--ease);
+}
+.nav.stuck{padding:13px 22px;background:rgba(37,6,15,.82);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.brand{
+  font-family:"Cormorant Garamond",Georgia,serif;font-size:1.32rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--cream);display:flex;align-items:baseline;gap:9px;
+}
+.brand span{font-family:"Jost",sans-serif;font-size:.52rem;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;transform:translateY(-3px)}
+.nav-links{display:flex;align-items:center;gap:28px}
+.nav-links a:not(.btn){font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(248,240,228,.72);position:relative;padding-bottom:3px}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--ease)}
+.nav-links a:not(.btn):hover{color:var(--cream)}
+.nav-links a:not(.btn):hover::after{transform:scaleX(1)}
+.nav .btn{padding:11px 20px;font-size:.72rem}
+@media (max-width:820px){.nav-links a:not(.btn){display:none}.nav-links{gap:0}}
+@media (max-width:520px){
+  .nav{padding:16px 16px}
+  .nav.stuck{padding:11px 16px}
+  .brand{font-size:1.02rem;letter-spacing:.16em}
+  .brand span{display:none}
+  .nav .btn{padding:10px 14px;font-size:.66rem;letter-spacing:.1em}
+}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:130px 0 100px;overflow:hidden;isolation:isolate}
+#scene{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+.hero-scrim{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(120% 70% at 50% 108%,rgba(37,6,15,.2),rgba(37,6,15,.92) 62%),
+    linear-gradient(180deg,rgba(37,6,15,.86) 0%,rgba(37,6,15,.25) 30%,rgba(37,6,15,.35) 62%,var(--wine-deep) 100%);
+}
+.hero-inner{position:relative;z-index:2;width:100%;text-align:center}
+.hero-title{
+  font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;
+  font-size:clamp(2.9rem,11vw,6.4rem);line-height:.98;letter-spacing:-.015em;margin:26px 0 0;
+}
+.hero-title .line{display:block;overflow:hidden;padding-bottom:.06em}
+.hero-title .line>span{display:block;will-change:transform}
+.hero-title em{font-style:italic;color:var(--gold-bright)}
+.hero-sub{color:rgba(248,240,228,.82);font-size:clamp(.98rem,3vw,1.1rem);max-width:40ch;margin:24px auto 0;font-weight:300}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:34px 0 0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;margin:40px 0 0;
+  color:rgba(248,240,228,.55);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+.hero-meta span{display:inline-flex;align-items:center;gap:9px}
+.hero-meta span::before{content:"";width:4px;height:4px;background:var(--gold);transform:rotate(45deg);opacity:.85}
+.scroll-cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:rgba(248,240,228,.4)}
+.scroll-cue i{width:1px;height:34px;background:linear-gradient(180deg,var(--gold),transparent);animation:drop 2.4s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(.15);transform-origin:0 0}50%{transform:scaleY(1);transform-origin:0 0}51%{transform-origin:0 100%}100%{transform:scaleY(.15);transform-origin:0 100%}}
+@media (max-width:820px){.scroll-cue{display:none}}
+
+/* marquee */
+.marquee{position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:15px 0;background:rgba(217,178,106,.03);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;width:max-content;animation:slide 40s linear infinite;will-change:transform}
+.marquee-track span{display:inline-flex;align-items:center;gap:24px;padding-right:24px;
+  font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(248,240,228,.55);white-space:nowrap}
+.marquee-track span::after{content:"";width:5px;height:5px;background:var(--gold);transform:rotate(45deg);opacity:.7}
+@keyframes slide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+/* sections */
+.section{padding:clamp(72px,12vw,128px) 0;position:relative}
+.sec-head{max-width:640px}
+.sec-head.center{margin:0 auto;text-align:center}
+.sec-head .h2{margin-top:16px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:0}
+
+/* collection */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+.card{
+  position:relative;transform-style:preserve-3d;will-change:transform;
+  border:1px solid rgba(217,178,106,.16);background:rgba(61,13,30,.34);
+  transition:border-color .5s var(--ease),background .5s var(--ease);
+}
+.card:hover{border-color:rgba(217,178,106,.5);background:rgba(61,13,30,.55)}
+.card-media{position:relative;overflow:hidden;aspect-ratio:4/5}
+.card-media img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);
+  transition:transform 1.1s var(--ease),filter .6s var(--ease);filter:saturate(.92) contrast(1.02)}
+.card:hover .card-media img{transform:scale(1.09);filter:saturate(1.05) contrast(1.04)}
+.card-media::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(37,6,15,.05) 40%,rgba(37,6,15,.75) 100%)}
+.card-tag{position:absolute;top:12px;left:12px;z-index:2;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+  color:#2b0812;background:linear-gradient(135deg,#eed49b,#cf9f52);padding:5px 9px}
+.card-body{padding:16px 16px 18px}
+.card-body h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:1.22rem;letter-spacing:.01em}
+.card-body p{margin:5px 0 0;color:rgba(248,240,228,.6);font-size:.8rem;letter-spacing:.02em}
+.card-line{position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  transform:scaleX(0);transition:transform .7s var(--ease)}
+.card:hover .card-line{transform:scaleX(1)}
+@media (max-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .card-body{padding:12px 12px 14px}.card-body h3{font-size:1.05rem}.card-body p{font-size:.72rem}}
+
+/* bridal */
+.bridal{position:relative;overflow:hidden;isolation:isolate;padding:0}
+.bridal-inner{display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch;min-height:min(78vh,680px)}
+.bridal-media{position:relative;overflow:hidden}
+.bridal-media img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.bridal-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(37,6,15,0) 40%,rgba(37,6,15,.9) 100%)}
+.bridal-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(34px,6vw,80px)}
+.bridal-copy .h2{font-size:clamp(1.9rem,4.6vw,3.2rem)}
+.bridal-copy p{color:var(--muted);max-width:38ch}
+.bridal-list{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:11px}
+.bridal-list li{display:flex;gap:12px;font-size:.88rem;color:rgba(248,240,228,.78)}
+.bridal-list li::before{content:"";width:5px;height:5px;margin-top:8px;background:var(--gold);transform:rotate(45deg);flex:none}
+@media (max-width:820px){
+  .bridal-inner{grid-template-columns:1fr}
+  .bridal-media{aspect-ratio:4/3}
+  .bridal-media::after{background:linear-gradient(180deg,rgba(37,6,15,0) 45%,var(--wine-deep) 100%)}
+}
+
+/* craft */
+.craft-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:center;margin-top:44px}
+.craft-media{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid rgba(217,178,106,.18)}
+.craft-media img{width:100%;height:100%;object-fit:cover}
+.craft-steps{display:grid;gap:26px}
+.craft-step{display:grid;grid-template-columns:44px 1fr;gap:16px;padding-bottom:24px;border-bottom:1px solid rgba(217,178,106,.14)}
+.craft-step:last-child{border-bottom:0;padding-bottom:0}
+.craft-step b{font-family:"Cormorant Garamond",serif;font-size:1.5rem;color:var(--gold);font-weight:400;line-height:1}
+.craft-step h3{margin:0 0 6px;font-size:1rem;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.craft-step p{margin:0;color:var(--muted);font-size:.88rem}
+@media (max-width:820px){.craft-grid{grid-template-columns:1fr}.craft-media{aspect-ratio:16/11}}
+
+/* visit */
+.visit{position:relative;padding:clamp(80px,13vw,140px) 0;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,var(--wine-deep),#2e0813 55%,var(--wine-deep))}
+.visit-orb{position:absolute;left:50%;top:50%;width:min(820px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);
+  z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(217,178,106,.16),rgba(217,178,106,.04) 45%,transparent 70%)}
+.visit-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,70px);align-items:center}
+.visit .h2{font-size:clamp(2rem,5.6vw,3.4rem)}
+.visit p{color:var(--muted);max-width:40ch}
+.visit-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.info{display:grid;gap:22px;border-left:1px solid rgba(217,178,106,.25);padding-left:clamp(20px,3vw,34px)}
+.info-row h4{margin:0 0 5px;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:400}
+.info-row p{margin:0;color:rgba(248,240,228,.82);font-size:.95rem;line-height:1.7}
+.info-row a{border-bottom:1px solid rgba(217,178,106,.4);padding-bottom:1px}
+@media (max-width:820px){.visit-inner{grid-template-columns:1fr}.info{border-left:0;padding-left:0;border-top:1px solid rgba(217,178,106,.22);padding-top:26px}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:44px 0 38px}
+.foot{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+.foot-col{display:flex;flex-direction:column;gap:8px;font-size:.82rem;color:rgba(248,240,228,.6)}
+.foot-col span{color:rgba(217,178,106,.85);font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;margin-bottom:4px}
+.foot-col a:hover{color:var(--gold-bright)}
+.foot-note{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:32px;padding-top:20px;
+  border-top:1px solid rgba(217,178,106,.14);color:rgba(248,240,228,.34);font-size:.72rem;letter-spacing:.06em}
+
+/* reveal defaults */
+.js .reveal{opacity:0;transform:translateY(26px)}
+.js .hero-title .line>span{transform:translateY(112%)}
+section[id]{scroll-margin-top:76px}
+@media (prefers-reduced-motion:reduce){
+  .js .reveal{opacity:1;transform:none}
+  .js .hero-title .line>span{transform:none}
+  .marquee-track{animation:none}
+  .scroll-cue i{animation:none}
+  .cursor,.cursor-ring{display:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">Rangmahal <span>Jaipur</span></a>
+  <nav class="nav-links">
+    <a href="#collection">Collection</a>
+    <a href="#bridal">Bridal</a>
+    <a href="#craft">Craft</a>
+    <a href="#visit">Visit</a>
+    <a class="btn btn-gold magnet" href="https://wa.me/919116311003" target="_blank" rel="noopener">
+      WhatsApp
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Handloom sarees · Jaipur</p>
+      <h1 class="hero-title">
+        <span class="line"><span>Woven in gold,</span></span>
+        <span class="line"><span>worn like a <em>memory</em>.</span></span>
+      </h1>
+      <p class="hero-sub">Banarasi se Kanjivaram tak — har saree haath se chuni hui, ek hi baar bunti hai.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold magnet" href="#collection">
+          Collection dekho
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+        </a>
+        <a class="btn btn-line magnet" href="https://wa.me/919116311003" target="_blank" rel="noopener">WhatsApp par poochho</a>
+      </div>
+      <div class="hero-meta">
+        <span>Handloom only</span>
+        <span>One piece each</span>
+        <span>Blouse stitching in-house</span>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Banarasi</span><span>Kanjivaram</span><span>Chanderi</span><span>Organza</span><span>Georgette</span><span>Tussar</span><span>Mysore silk</span><span>Kota doria</span>
+      <span>Banarasi</span><span>Kanjivaram</span><span>Chanderi</span><span>Organza</span><span>Georgette</span><span>Tussar</span><span>Mysore silk</span><span>Kota doria</span>
+    </div>
+  </div>
+
+  <section class="section" id="collection">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow reveal">The collection</span>
+        <h2 class="h2 reveal">Aath haath,<br><em>aath kahaniyan</em>.</h2>
+        <p class="lead reveal" style="margin-left:auto;margin-right:auto">Har saree ek hi baar bunti hai. Jo pasand aaye, usse dobara nahi milegi — isliye dheere dekho.</p>
+      </div>
+
+      <div class="grid">
+        <article class="card tilt reveal">
+          <div class="card-media">
+            <span class="card-tag">Bridal</span>
+            <img src="https://images.pexels.com/photos/38890438/pexels-photo-38890438.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop" width="640" height="800" alt="Folded blue Banarasi silk saree with gold zari motifs" loading="eager" decoding="async">
+          </div>
+          <div class="card-body"><h3>Banarasi</h3><p>Katan silk · zari buti</p></div>
+          <span class="card-line"></span>
+        </article>
+
+        <article class="card tilt reveal">
+          <div class="card-media">
+            <span class="card-tag">Wedding</span>
+            <img src="https://images.pexels.com/photos/28054615/pexels-photo-28054615.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop" width="640" height="800" alt="Model in a yellow and pink silk saree with a wide gold border" loading="eager" decoding="async">
+          </div>
+          <div class="card-body"><h3>Kanjivaram</h3><p>Mulberry silk · temple border</p></div>
+          <span class="card-line"></span>
+        </article>
+
+        <article class="card tilt reveal">
+          <div class="card-media">
+            <span class="card-tag">Summer</span>
+            <img src="https://images.pexels.com/photos/39866206/pexels-photo-39866206.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop" width="640" height="800" alt="Teal silk saree folded, with gold leaf motifs" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body"><h3>Chanderi</h3><p>Feather-light · gold booti</p></div>
+          <span class="card-line"></span>
+        </article>
+
+        <article class="card tilt reveal">
+          <div class="card-media">
+            <span class="card-tag">Party</span>
+            <img src="https://images.pexels.com/photos/36134867/pexels-photo-36134867.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop" width="640" height="800" alt="Layered sheer silk fabrics in pink, red and yellow" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body"><h3>Organza</h3><p>Sheer layers · hand-painted</p></div>
+          <span class="card-line"></span>
+        </article>
+
+        <article class="card tilt reveal">
+          <div class="card-media">
+            <span class="card-tag">Everyday</span>
+            <img src="https://images.pexels.com/photos/35108811/pexels-photo-35108811.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop" width="640" height="800" alt="Model in a soft pink saree with a thin gold border" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body"><h3>Georgette</h3><p>Soft drape · pastel sheen</p></div>
+          <span class="card-line"></span>
+        </article>
+
+        <article class="card tilt reveal">
+          <div class="card-media">
+            <span class="card-tag">Day</span>
+            <img src="https://images.pexels.com/photos/2723623/pexels-photo-2723623.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop" width="640" height="800" alt="Model in a dark handloom saree with a woven check pattern" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body"><h3>Tussar</h3><p>Handloom texture · natural dye</p></div>
+          <span class="card-line"></span>
+        </article>
+
+        <article class="card tilt reveal">
+          <div class="card-media">
+            <span class="card-tag">Festive</span>
+            <img src="https://images.pexels.com/photos/35108853/pexels-photo-35108853.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop" width="640" height="800" alt="Model in an aqua silk saree with a fine zari border" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body"><h3>Mysore silk</h3><p>Minimal border · pure zari</p></div>
+          <span class="card-line"></span>
+        </article>
+
+        <article class="card tilt reveal">
+          <div class="card-media">
+            <span class="card-tag">Puja</span>
+            <img src="https://images.pexels.com/photos/5704311/pexels-photo-5704311.jpeg?auto=compress&cs=tinysrgb&w=640&h=800&fit=crop" width="640" height="800" alt="Model in a red and gold checked saree in a doorway" loading="lazy" decoding="async">
+          </div>
+          <div class="card-body"><h3>Kota doria</h3><p>Airy checks · gold lines</p></div>
+          <span class="card-line"></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bridal" id="bridal">
+    <div class="bridal-inner">
+      <div class="bridal-media">
+        <img src="https://images.pexels.com/photos/36521478/pexels-photo-36521478.jpeg?auto=compress&cs=tinysrgb&w=1100&h=1200&fit=crop" width="1100" height="1200" alt="Model in an orange and gold patterned saree, seated in an arched doorway" loading="lazy" decoding="async">
+      </div>
+      <div class="bridal-copy">
+        <span class="eyebrow reveal">Bridal room</span>
+        <h2 class="h2 reveal" style="margin-top:16px">Shaadi ka drape,<br><em>ek hi baar</em>.</h2>
+        <p class="reveal" style="margin-top:18px">Bridal ke liye hum pehle baithkar baat karte hain — shaadi kab hai, function kya hai, ghar ka rang kya hai. Phir teen chaar saree rakhte hain, aapke saamne, aaram se.</p>
+        <ul class="bridal-list reveal">
+          <li>Zari aur border ka kaam saamne se dekho, photo se nahi</li>
+          <li>Blouse ka naap wahin, darzi wahi building me</li>
+          <li>Dulhan ke ghar tak delivery, Jaipur ke andar</li>
+        </ul>
+        <div class="reveal">
+          <a class="btn btn-gold magnet" href="https://wa.me/919116311003" target="_blank" rel="noopener">Bridal appointment maango</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="craft">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow reveal">Fabric &amp; craft</span>
+        <h2 class="h2 reveal" style="margin-top:16px">Haath se,<br><em>dheere dheere</em>.</h2>
+      </div>
+      <div class="craft-grid">
+        <div class="craft-media reveal">
+          <img src="https://images.pexels.com/photos/37294263/pexels-photo-37294263.jpeg?auto=compress&cs=tinysrgb&w=800&h=1000&fit=crop" width="800" height="1000" alt="Close-up of deep green handloom silk with red woven motifs" loading="lazy" decoding="async">
+        </div>
+        <div class="craft-steps">
+          <div class="craft-step reveal">
+            <b>01</b>
+            <div><h3>Soot se shuruaat</h3><p>Mulberry silk ya katan — soot pehle haath se jaancha jaata hai. Jo dhaaga patli ya kamzor ho, wapas chala jaata hai.</p></div>
+          </div>
+          <div class="craft-step reveal">
+            <b>02</b>
+            <div><h3>Zari, dhaage se dhaage</h3><p>Asli zari chandi ki patli parat hoti hai, sona chadha hua. Isliye purani saree ka border aaj bhi chamakta hai.</p></div>
+          </div>
+          <div class="craft-step reveal">
+            <b>03</b>
+            <div><h3>Haath ka naap</h3><p>Ek karigar, ek saree, teen se chhe mahine. Isi liye do saree bilkul ek jaisi nahi hoti — aur nahi honi chahiye.</p></div>
+          </div>
+          <div class="craft-step reveal">
+            <b>04</b>
+            <div><h3>Aapke ghar tak</h3><p>Dhoop me sambhal kar rakho, silky kapde ke thaili me. Saal me ek baar hawa lage, bas.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="visit-orb" aria-hidden="true"></div>
+    <div class="wrap visit-inner">
+      <div>
+        <span class="eyebrow reveal">Visit the store</span>
+        <h2 class="h2 reveal" style="margin-top:16px">Chai peeke,<br><em>aaram se</em> dekho.</h2>
+        <p class="reveal" style="margin-top:18px">Dukaan me baithne ki jagah hai. Saree kholna, dhoop me dekhna, naap lena — jitna time chahiye, lo.</p>
+        <div class="visit-actions reveal">
+          <a class="btn btn-gold magnet" href="https://wa.me/919116311003" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.45 1.32 4.95L2 22l5.23-1.37a9.9 9.9 0 0 0 4.8 1.23h.01c5.5 0 9.96-4.46 9.96-9.96 0-2.66-1.04-5.16-2.92-7.04A9.9 9.9 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.1.81.83-3.03-.2-.31a8.19 8.19 0 0 1-1.26-4.31c0-4.54 3.7-8.24 8.24-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Z"/></svg>
+            WhatsApp karo
+          </a>
+          <a class="btn btn-line magnet" href="https://www.google.com/maps/search/?api=1&query=Johari+Bazaar+Jaipur" target="_blank" rel="noopener">Map kholo</a>
+        </div>
+      </div>
+      <div class="info">
+        <div class="info-row reveal">
+          <h4>Dukaan</h4>
+          <p>Rangmahal Sarees<br>Johari Bazaar, Jaipur, Rajasthan 302003</p>
+        </div>
+        <div class="info-row reveal">
+          <h4>Khula hai</h4>
+          <p>Somvaar se Shanivaar · 11:00 — 20:30<br>Ravivaar · 12:00 — 19:00</p>
+        </div>
+        <div class="info-row reveal">
+          <h4>Baat karni hai</h4>
+          <p><a href="https://wa.me/919116311003" target="_blank" rel="noopener">WhatsApp: +91 91163 11003</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top">Rangmahal <span>Jaipur</span></a>
+        <p style="color:rgba(248,240,228,.55);font-size:.84rem;max-width:34ch;margin:14px 0 0">Handloom sarees, ek ek karke chuni hui. Banarasi, Kanjivaram, Chanderi aur haath se bune kapde.</p>
+      </div>
+      <div class="foot-col">
+        <span>Dekho</span>
+        <a href="#collection">Collection</a>
+        <a href="#bridal">Bridal room</a>
+        <a href="#craft">Craft</a>
+      </div>
+      <div class="foot-col">
+        <span>Baat</span>
+        <a href="https://wa.me/919116311003" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Johari+Bazaar+Jaipur" target="_blank" rel="noopener">Directions</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>© 2026 Rangmahal Sarees · Johari Bazaar, Jaipur</span>
+      <span>Demo preview · sample imagery from Pexels</span>
+    </div>
+  </div>
+</footer>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}
+</script>
+<script type="module">
+  import * as THREE from 'three';
+  window.THREE = THREE;
+  window.dispatchEvent(new Event('three-ready'));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script>
+(function(){
+  "use strict";
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var finePointer = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var mobile = window.matchMedia('(max-width: 820px)').matches;
+
+  window.setTimeout(function(){
+    if(!window.gsap){ document.documentElement.classList.remove('js'); }
+  }, 3500);
+
+  document.addEventListener('DOMContentLoaded', function(){
+    var G = window.gsap;
+    if(!G){ document.documentElement.classList.remove('js'); return; }
+    if(window.ScrollTrigger) G.registerPlugin(window.ScrollTrigger);
+
+    var nav = document.getElementById('nav');
+    var lastY = -1;
+    function onScroll(){
+      var y = window.pageYOffset || document.documentElement.scrollTop;
+      if((y > 40) !== (lastY > 40)) nav.classList.toggle('stuck', y > 40);
+      lastY = y;
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+
+    if(window.ScrollTrigger){
+      G.to('.progress i', {scaleX:1, ease:'none',
+        scrollTrigger:{trigger:document.documentElement, start:'top top', end:'bottom bottom', scrub:.3}});
+    }
+
+    if(reduce){
+      document.querySelectorAll('.reveal').forEach(function(el){ el.style.opacity = 1; el.style.transform = 'none'; });
+      document.querySelectorAll('.hero-title .line > span').forEach(function(el){ el.style.transform = 'none'; });
+      return;
+    }
+
+    G.fromTo('.hero-title .line > span', {yPercent:112, y:0},
+      {yPercent:0, y:0, duration:1.25, ease:'power4.out', stagger:0.1, delay:0.15});
+    G.from('.eyebrow', {opacity:0, y:10, duration:.9, ease:'power3.out', delay:.05});
+    G.from('.hero-sub', {opacity:0, y:16, duration:1, ease:'power3.out', delay:.62});
+    G.from('.hero-actions .btn', {opacity:0, y:16, duration:.9, ease:'power3.out', stagger:.09, delay:.74});
+    G.from('.hero-meta span', {opacity:0, y:10, duration:.8, ease:'power3.out', stagger:.07, delay:.92});
+
+    G.utils.toArray('.reveal').forEach(function(el){
+      G.fromTo(el, {opacity:0, y:28}, {
+        opacity:1, y:0, duration:1.05, ease:'power3.out',
+        scrollTrigger:{trigger:el, start:'top 91%', once:true}
+      });
+    });
+
+    if(window.ScrollTrigger){
+      G.to('.bridal-media img', {yPercent:7, ease:'none',
+        scrollTrigger:{trigger:'.bridal', start:'top bottom', end:'bottom top', scrub:true}});
+      G.to('.craft-media img', {yPercent:5, ease:'none',
+        scrollTrigger:{trigger:'.craft-grid', start:'top bottom', end:'bottom top', scrub:true}});
+    }
+
+    if(!finePointer) return;
+
+    document.querySelectorAll('.magnet').forEach(function(btn){
+      var qx = G.quickTo(btn, 'x', {duration:.45, ease:'power3'});
+      var qy = G.quickTo(btn, 'y', {duration:.45, ease:'power3'});
+      btn.addEventListener('pointermove', function(e){
+        var r = btn.getBoundingClientRect();
+        qx((e.clientX - r.left - r.width/2) * 0.14);
+        qy((e.clientY - r.top - r.height/2) * 0.22);
+      });
+      btn.addEventListener('pointerleave', function(){ qx(0); qy(0); });
+    });
+
+    document.querySelectorAll('.tilt').forEach(function(card){
+      G.set(card, {transformPerspective:1000});
+      var rx = G.quickTo(card, 'rotationX', {duration:.7, ease:'power3'});
+      var ry = G.quickTo(card, 'rotationY', {duration:.7, ease:'power3'});
+      card.addEventListener('pointermove', function(e){
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width;
+        var py = (e.clientY - r.top) / r.height;
+        rx((0.5 - py) * 7);
+        ry((px - 0.5) * 9);
+      });
+      card.addEventListener('pointerleave', function(){ rx(0); ry(0); });
+    });
+
+    var dot = document.querySelector('.cursor');
+    var ring = document.querySelector('.cursor-ring');
+    if(dot && ring){
+      document.body.classList.add('cursor-on');
+      var dx = G.quickTo(dot, 'x', {duration:.12, ease:'power2'});
+      var dy = G.quickTo(dot, 'y', {duration:.12, ease:'power2'});
+      var cx = G.quickTo(ring, 'x', {duration:.5, ease:'power3'});
+      var cy = G.quickTo(ring, 'y', {duration:.5, ease:'power3'});
+      window.addEventListener('pointermove', function(e){
+        dx(e.clientX); dy(e.clientY); cx(e.clientX); cy(e.clientY);
+      }, {passive:true});
+      document.querySelectorAll('a,button,.card').forEach(function(el){
+        el.addEventListener('pointerenter', function(){ document.body.classList.add('cursor-grow'); });
+        el.addEventListener('pointerleave', function(){ document.body.classList.remove('cursor-grow'); });
+      });
+    }
+  });
+
+  /* ============ three.js: layered silk ============ */
+  var VERT = [
+    'uniform float uTime; uniform float uAmp; uniform float uScroll; uniform float uSeed;',
+    'varying vec2 vUv; varying float vWave; varying vec3 vN;',
+    'void main(){',
+    '  vUv = uv;',
+    '  vec3 p = position;',
+    '  float a = 0.46 * uAmp * (1.0 + uScroll * 0.9);',
+    '  float k1 = p.x * 0.62 + uTime * 0.5 + uSeed;',
+    '  float k2 = p.x * 1.35 - uTime * 0.3 + p.y * 1.1 + uSeed * 1.7;',
+    '  float w1 = sin(k1) * a;',
+    '  float w2 = sin(k2) * a * 0.45;',
+    '  float w3 = cos(p.y * 2.4 + uTime * 0.24 + uSeed) * a * 0.3;',
+    '  p.z += w1 + w2 + w3;',
+    '  p.y += sin(p.x * 0.6 + uTime * 0.4 + uSeed) * 0.06;',
+    '  vWave = w1 + w2;',
+    '  float dx = cos(k1) * 0.62 * a + cos(k2) * 1.35 * a * 0.45;',
+    '  float dy = cos(k2) * 1.1 * a * 0.45;',
+    '  vN = normalize(normalMatrix * normalize(vec3(-dx, -dy, 1.0)));',
+    '  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);',
+    '}'
+  ].join('\n');
+
+  var FRAG = [
+    'uniform vec3 uColA; uniform vec3 uColB; uniform vec3 uGold; uniform float uOpacity; uniform float uTime;',
+    'varying vec2 vUv; varying float vWave; varying vec3 vN;',
+    'void main(){',
+    '  float g = smoothstep(0.0, 1.0, vUv.y);',
+    '  vec3 col = mix(uColA, uColB, g);',
+    '  vec3 N = normalize(vN);',
+    '  vec3 L = normalize(vec3(-0.45, 0.55, 0.78));',
+    '  vec3 H = normalize(L + vec3(0.0, 0.0, 1.0));',
+    '  float spec = pow(max(dot(N, H), 0.0), 18.0);',
+    '  float diff = max(dot(N, L), 0.0);',
+    '  col *= (0.70 + 0.55 * diff);',
+    '  col += uGold * spec * 1.45;',
+    '  float sheen = pow(sin(vUv.x * 2.6 + vWave * 4.0 + uTime * 0.25) * 0.5 + 0.5, 5.0);',
+    '  col += uGold * sheen * 0.18;',
+    '  float hem = smoothstep(0.952, 1.0, vUv.y) + smoothstep(0.048, 0.0, vUv.y);',
+    '  col = mix(col, uGold * 1.15, clamp(hem, 0.0, 1.0) * 0.95);',
+    '  float side = smoothstep(0.0, 0.09, vUv.x) * (1.0 - smoothstep(0.91, 1.0, vUv.x));',
+    '  gl_FragColor = vec4(col, uOpacity * side * (0.74 + 0.26 * g));',
+    '}'
+  ].join('\n');
+
+  function initScene(){
+    var canvas = document.getElementById('scene');
+    if(!canvas) return;
+    if(!window.THREE){ canvas.style.display = 'none'; return; }
+
+    var mem = navigator.deviceMemory || 4;
+    var cores = navigator.hardwareConcurrency || 4;
+    var low = mobile && (mem <= 4 || cores <= 4);
+
+    var renderer;
+    try{
+      renderer = new THREE.WebGLRenderer({canvas:canvas, alpha:true, antialias:!mobile, powerPreference:'high-performance'});
+    }catch(err){
+      canvas.style.display = 'none';
+      return;
+    }
+    if(THREE.ColorManagement) THREE.ColorManagement.enabled = false;
+    renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+    var dprCap = mobile ? (low ? 1.2 : 1.5) : 2;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
+    renderer.setClearAlpha(0);
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+    camera.position.set(0, 0, mobile ? 8.4 : 7.2);
+
+    var group = new THREE.Group();
+    scene.add(group);
+
+    var segX = low ? 34 : (mobile ? 48 : 76);
+    var segY = low ? 12 : (mobile ? 16 : 22);
+
+    function silkLayer(o){
+      var geo = new THREE.PlaneGeometry(o.w, o.h, segX, segY);
+      var mat = new THREE.ShaderMaterial({
+        vertexShader: VERT, fragmentShader: FRAG,
+        transparent: true, depthWrite: false, side: THREE.DoubleSide,
+        uniforms: {
+          uTime: {value: 0},
+          uAmp: {value: o.amp},
+          uScroll: {value: 0},
+          uSeed: {value: o.seed},
+          uColA: {value: new THREE.Color(o.colA)},
+          uColB: {value: new THREE.Color(o.colB)},
+          uGold: {value: new THREE.Color(o.gold)},
+          uOpacity: {value: o.opacity}
+        }
+      });
+      var mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(o.pos[0], o.pos[1], o.pos[2]);
+      mesh.rotation.set(o.rot[0], o.rot[1], o.rot[2]);
+      group.add(mesh);
+      return mesh;
+    }
+
+    var layers = [];
+    var sets = mobile ? [
+      {w:7.2, h:2.1, amp:0.85, seed:0.0, colA:0x3d0d1e, colB:0x8d2039, gold:0xd9b26a, opacity:0.96, pos:[0, 1.15, -0.8], rot:[-0.38, 0.24, -0.15]},
+      {w:7.6, h:2.5, amp:1.1, seed:1.8, colA:0x2a0711, colB:0xa32d4d, gold:0xe0bd7b, opacity:0.86, pos:[-0.35, -0.55, 0.2], rot:[0.3, -0.2, 0.13]},
+      {w:6.2, h:1.5, amp:0.7, seed:3.4, colA:0x5d3413, colB:0xdcb265, gold:0xf2dba6, opacity:0.5, pos:[0.5, -2.05, 0.7], rot:[0.22, 0.16, -0.1]}
+    ] : [
+      {w:9.2, h:2.7, amp:0.85, seed:0.0, colA:0x3d0d1e, colB:0x8d2039, gold:0xd9b26a, opacity:0.96, pos:[0, 1.05, -1.2], rot:[-0.4, 0.3, -0.12]},
+      {w:9.8, h:3.1, amp:1.1, seed:1.8, colA:0x2a0711, colB:0xa32d4d, gold:0xe0bd7b, opacity:0.85, pos:[-0.6, -1.05, 0.1], rot:[0.3, -0.26, 0.14]},
+      {w:7.4, h:1.9, amp:0.8, seed:3.4, colA:0x5d3413, colB:0xdcb265, gold:0xf2dba6, opacity:0.5, pos:[0.9, -2.35, 0.8], rot:[0.22, 0.18, -0.09]},
+      {w:6.4, h:1.5, amp:0.7, seed:5.1, colA:0x8a6a45, colB:0xf0e0c6, gold:0xf7ead1, opacity:0.28, pos:[0.2, 2.35, 1.0], rot:[-0.22, 0.1, 0.18]}
+    ];
+    sets.forEach(function(o){ layers.push(silkLayer(o)); });
+
+    /* thin zari rings in perspective */
+    var ringGroup = new THREE.Group();
+    [[2.55, 0.018, 0.6], [3.4, 0.013, 0.34], [4.15, 0.009, 0.18]].forEach(function(cfg, i){
+      var torus = new THREE.Mesh(
+        new THREE.TorusGeometry(cfg[0], cfg[1], 6, 150),
+        new THREE.MeshBasicMaterial({color: 0xe8c98a, transparent: true, opacity: cfg[2],
+          depthWrite: false, blending: THREE.AdditiveBlending})
+      );
+      torus.rotation.x = 1.15 + i * 0.3;
+      torus.rotation.y = i * 0.45;
+      torus.position.z = -0.3 - i * 0.2;
+      ringGroup.add(torus);
+    });
+    group.add(ringGroup);
+
+    /* gold dust */
+    var dustCount = low ? 90 : (mobile ? 140 : 240);
+    var dustGeo = new THREE.BufferGeometry();
+    var dp = new Float32Array(dustCount * 3);
+    var ds = new Float32Array(dustCount);
+    for(var i = 0; i < dustCount; i++){
+      dp[i*3] = (Math.random() - 0.5) * 12;
+      dp[i*3+1] = (Math.random() - 0.5) * 8;
+      dp[i*3+2] = (Math.random() - 0.5) * 5;
+      ds[i] = Math.random() * 0.6 + 0.4;
+    }
+    dustGeo.setAttribute('position', new THREE.BufferAttribute(dp, 3));
+    var dotTex = (function(){
+      var s = 32, c = document.createElement('canvas');
+      c.width = c.height = s;
+      var ctx = c.getContext('2d');
+      var g = ctx.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+      g.addColorStop(0, 'rgba(255,240,205,1)');
+      g.addColorStop(0.4, 'rgba(230,190,120,.5)');
+      g.addColorStop(1, 'rgba(230,190,120,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, s, s);
+      return new THREE.CanvasTexture(c);
+    })();
+    var dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+      size: 0.09, map: dotTex, transparent: true, depthWrite: false,
+      blending: THREE.AdditiveBlending, color: 0xffe6b8, opacity: 0.55, sizeAttenuation: true
+    }));
+    group.add(dust);
+
+    if(mobile){
+      group.position.y = -0.25;
+      group.scale.setScalar(0.98);
+      ringGroup.scale.setScalar(0.52);
+      ringGroup.position.y = 0.35;
+    }
+    var baseY = group.position.y;
+    var heroH = 1;
+
+    function resize(){
+      var r = canvas.getBoundingClientRect();
+      var w = Math.max(1, r.width), h = Math.max(1, r.height);
+      heroH = h;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+
+    var target = {x:0, y:0}, cur = {x:0, y:0};
+    if(!reduce){
+      window.addEventListener('pointermove', function(e){
+        target.x = (e.clientX / window.innerWidth - 0.5) * 2;
+        target.y = (e.clientY / window.innerHeight - 0.5) * 2;
+      }, {passive:true});
+    }
+
+    var elapsed = 0, last = 0, raf = null, running = false, frames = 0, slow = 0;
+
+    function draw(dt){
+      elapsed += dt;
+      cur.x += (target.x - cur.x) * 0.045;
+      cur.y += (target.y - cur.y) * 0.045;
+      var sp = Math.min(1, Math.max(0, (window.pageYOffset || 0) / heroH));
+
+      group.rotation.y = cur.x * 0.14 + sp * 0.35;
+      group.rotation.x = -cur.y * 0.1;
+      group.position.y = baseY + Math.sin(elapsed * 0.45) * 0.07 + sp * 1.1;
+      ringGroup.rotation.y = elapsed * 0.07;
+      ringGroup.rotation.z = Math.sin(elapsed * 0.2) * 0.08;
+      dust.rotation.y = elapsed * 0.03;
+      dust.position.y = (elapsed * 0.05) % 2 - 1;
+
+      for(var i = 0; i < layers.length; i++){
+        var m = layers[i].material;
+        m.uniforms.uTime.value = elapsed;
+        m.uniforms.uScroll.value = sp;
+      }
+      canvas.style.opacity = String(Math.max(0, 1 - sp * 1.05));
+      renderer.render(scene, camera);
+    }
+
+    function loop(now){
+      if(!last) last = now;
+      var dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      draw(dt);
+      frames++;
+      if(dt > 0.028) slow++;
+      if(frames === 90 && slow > 45 && renderer.getPixelRatio() > 1){
+        renderer.setPixelRatio(1);
+        resize();
+      }
+      raf = requestAnimationFrame(loop);
+    }
+
+    function start(){
+      if(running || reduce || document.hidden) return;
+      running = true; last = 0;
+      raf = requestAnimationFrame(loop);
+    }
+    function stop(){
+      running = false;
+      if(raf) cancelAnimationFrame(raf);
+      raf = null;
+    }
+
+    if(reduce){ draw(0); return; }
+
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        entries.forEach(function(en){ en.isIntersecting ? start() : stop(); });
+      }, {threshold: 0.01}).observe(canvas);
+    } else {
+      start();
+    }
+    document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+    canvas.addEventListener('webglcontextlost', function(e){ e.preventDefault(); stop(); }, false);
+
+    var rt = null;
+    window.addEventListener('resize', function(){
+      clearTimeout(rt);
+      rt = setTimeout(function(){ resize(); if(reduce) draw(0); }, 180);
+    }, {passive:true});
+  }
+
+  function bootScene(){
+    if(window.THREE){ initScene(); return; }
+    window.addEventListener('three-ready', initScene, {once:true});
+    window.setTimeout(function(){
+      if(!window.THREE){ var c = document.getElementById('scene'); if(c) c.style.display = 'none'; }
+    }, 6000);
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', bootScene);
+  } else {
+    bootScene();
+  }
+})();
+</script>
+</body>
+</html>
